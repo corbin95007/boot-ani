@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>boot-ani</vendor>
+  <vendor_url>https://github.com/boot-ani</vendor_url>
+
+  <action id="local.boot-ani.ctl">
+    <description>Manage boot-ani display manager and configuration</description>
+    <description xml:lang="zh_CN">管理 boot-ani 登录器与系统配置</description>
+    <message>需要管理员权限以切换开机动画或同步系统配置 / Administrator authentication is required to switch the boot greeter or sync system configuration</message>
+    <message xml:lang="zh_CN">需要管理员权限以切换开机动画或同步系统配置 / Administrator authentication is required to switch the boot greeter or sync system configuration</message>
+    <defaults>
+      <allow_any>auth_admin_keep</allow_any>
+      <allow_inactive>auth_admin_keep</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/boot-ani-ctl</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+</policyconfig>

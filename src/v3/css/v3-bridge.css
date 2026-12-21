@@ -1,0 +1,620 @@
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #141316; }
+
+.v3-viewport,
+.studio-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-radial);
+  transition: background 0.8s ease-in-out;
+}
+body[data-stage^="auth-success"] .v3-viewport,
+body[data-shot="02"] .v3-viewport,
+body[data-shot="03"] .v3-viewport,
+body[data-shot="04"] .v3-viewport,
+body[data-shot="05"] .v3-viewport,
+body[data-stage^="auth-success"] .studio-viewport,
+body[data-shot="02"] .studio-viewport,
+body[data-shot="03"] .studio-viewport,
+body[data-shot="04"] .studio-viewport,
+body[data-shot="05"] .studio-viewport {
+  background: #141316;
+}
+
+/* ==========================================================================
+   UBUNTU // TERMINAL OS — Shots Studio 1080p Bridge Stylesheet
+   Loaded AFTER ../src/css/tokens.css and ../src/css/layout.css.
+   1. Locks all vw/vh/clamp/calc expressions to exact 1920x1080 px equivalents
+      (1vw = 19.2px, 1vh = 10.8px) inside #stage[data-canvas-stage].
+   2. Converts .greeter-root and all position:fixed descendants to position:absolute
+      inside the 1920x1080 #stage container, with #0a0a0c outer studio viewport.
+   3. Freezes all CSS transitions/animations and provides static peak states
+      (including Shot 2 #ubuntu-logo-svg.is-pulsing and Beat-Cue / Astrolabe states).
+   4. Bridges dev-editor.js ([data-layer] hit-testing, non-blocking scrim/vignette,
+      and stage-bg bridging).
+   ========================================================================== */
+
+.svg-defs,
+.svg-defs-hidden {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+
+
+#stage[data-canvas-stage] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg-hud);
+  transform-origin: 0 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 64px rgba(0, 0, 0, 0.75);
+
+  /* Locked 1920x1080 Type & Geometry Tokens from src/css/tokens.css */
+  --fs-brand: 30px;
+  --fs-heading: 46px;
+  --fs-heading-secondary: 13px;
+  --fs-welcome: 38px;
+  --fs-subtitle: 13px;
+  --fs-mono-status: 11px;
+  --fs-meta: 11px;
+  --fs-counter: 38px;
+  --astro-size: 496.8px;
+  --fs-stage-title-en: 44px;
+  --fs-stage-title-cn: 14px;
+  --fs-mono-tech: 9px;
+}
+
+body[data-stage^="auth-success"] #stage[data-canvas-stage],
+body[data-stage="dissolve"] #stage[data-canvas-stage] {
+  background: var(--bg-hud);
+}
+
+body[data-stage="boot"] #stage[data-canvas-stage],
+body[data-stage="standby"] #stage[data-canvas-stage],
+body[data-stage="auth-error"] #stage[data-canvas-stage],
+#stage[data-canvas-stage].stage-bg-radial,
+#stage[data-canvas-stage][data-stage-bg="radial"] {
+  background: var(--bg-radial);
+}
+
+/* --------------------------------------------------------------------------
+   2. Override position:fixed inside #stage to position:absolute
+      Uses :where(#stage) to preserve original selector specificity from layout.css
+   -------------------------------------------------------------------------- */
+#stage.greeter-root,
+:where(#stage) .greeter-root {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  z-index: auto;
+}
+
+:where(#stage) .preview-desktop-reveal,
+:where(#stage) .preview-gnome-panel,
+:where(#stage) .preview-gnome-dock,
+:where(#stage) .standby-bg-layer,
+:where(#stage) .iso-canvas,
+:where(#stage) .iso-vignette,
+:where(#stage) .welcome-scrim,
+:where(#stage) .watermark-stencil,
+:where(#stage) .blueprint-layer,
+:where(#stage) .brand-lockup,
+:where(#stage) .hud-top-bar,
+:where(#stage) .avatar-hud,
+:where(#stage) .center-axis-layer,
+:where(#stage) .core-emblem-stage,
+:where(#stage) .auth-gate,
+:where(#stage) .footer-left,
+:where(#stage) .footer-center,
+:where(#stage) .footer-right,
+:where(#stage) .power-modal,
+:where(#stage) .error-frame-pulse,
+:where(#stage) .shutter-relay-layer,
+:where(#stage) .preview-drawer-toggle,
+:where(#stage) .preview-bar,
+:where(#stage) .astrolabe-stage,
+:where(#stage) .stage-titles-container,
+:where(#stage) .welcome-editorial {
+  position: absolute;
+}
+
+:where(#stage) .iso-canvas {
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Lock all vw / vh / clamp / calc rules from layout.css to 1920x1080 px
+      (1vw = 19.2px, 1vh = 10.8px)
+   -------------------------------------------------------------------------- */
+:where(#stage) .preview-desktop-title {
+  font-size: 32px;
+}
+
+:where(#stage) .watermark-stencil {
+  left: 902.4px;
+  font-size: 240px;
+}
+
+:where(#stage) .corner-tl {
+  top: 25.92px;
+  left: 38.4px;
+}
+
+:where(#stage) .corner-tr {
+  top: 25.92px;
+  right: 38.4px;
+}
+
+:where(#stage) .corner-bl {
+  bottom: 25.92px;
+  left: 38.4px;
+}
+
+:where(#stage) .corner-br {
+  bottom: 25.92px;
+  right: 38.4px;
+}
+
+:where(#stage) .blueprint-col-left {
+  left: 69.12px;
+  top: 38.88px;
+  width: 276.48px;
+  height: 544.32px;
+}
+
+:where(#stage) .blueprint-col-right {
+  left: 1459.2px;
+  top: 38.88px;
+  width: 391.68px;
+  height: 1002.24px;
+}
+
+:where(#stage) .hex-stream-mount {
+  font-size: 10px;
+}
+
+:where(#stage) .brand-lockup {
+  left: 69.12px;
+  top: 51.84px;
+  width: 276.48px;
+  padding: 0 19.2px;
+}
+
+:where(#stage) .brand-kicker {
+  font-size: 10px;
+}
+
+:where(#stage) .brand-name-invert {
+  font-size: 19px;
+}
+
+:where(#stage) .brand-sub-tag {
+  font-size: 13px;
+}
+
+:where(#stage) .brand-meta {
+  font-size: 9.5px;
+}
+
+:where(#stage) .step-seg {
+  width: 18px;
+}
+
+:where(#stage) .hud-top-bar {
+  top: 9.72px;
+  left: 69.12px;
+  right: 69.12px;
+  height: 24.84px;
+  font-size: 10px;
+}
+
+:where(#stage) .avatar-hud {
+  left: 1655.04px;
+  top: 243px;
+}
+
+:where(#stage) .avatar-outer-sweep {
+  width: 215px;
+  height: 215px;
+}
+
+:where(#stage) .avatar-meta-top {
+  font-size: 10px;
+}
+
+:where(#stage) .avatar-square-frame {
+  width: 162px;
+}
+
+:where(#stage) .avatar-meta-bottom {
+  font-size: 9.5px;
+}
+
+:where(#stage) .center-axis-layer {
+  left: 422.4px;
+  width: 960px;
+  top: 556.2px;
+}
+
+:where(#stage) .center-scanline {
+  width: 729.6px;
+}
+
+body[data-stage="auth-error"] :where(#stage) .center-scanline {
+  width: 844.8px;
+}
+
+body[data-stage="auth-success-1"] :where(#stage) .center-scanline,
+body[data-stage="auth-success-2"] :where(#stage) .center-scanline,
+body[data-stage="auth-success-3"] :where(#stage) .center-scanline {
+  width: 960px;
+}
+
+:where(#stage) .core-emblem-stage {
+  left: 902.4px;
+  top: 253.8px;
+  width: 108px;
+  height: 108px;
+}
+
+:where(#stage) .auth-gate {
+  left: 902.4px;
+  top: 577.8px;
+  width: 490px;
+}
+
+:where(#stage) .auth-form {
+  width: 410px;
+}
+
+:where(#stage) .we-specs-row {
+  font-size: 10px;
+}
+
+:where(#stage) .footer-left {
+  left: 69.12px;
+  bottom: 38.88px;
+}
+
+:where(#stage) .footer-center {
+  left: 902.4px;
+  bottom: 38.88px;
+  width: 280px;
+}
+
+:where(#stage) .footer-right {
+  right: 92.16px;
+  bottom: 54px;
+  width: 345.6px;
+}
+
+:where(#stage) .footer-host-meta {
+  font-size: 10px;
+}
+
+:where(#stage) .power-modal-card {
+  width: 360px;
+}
+
+:where(#stage) .shutter-blade {
+  height: 540px;
+}
+
+:where(#stage) .shutter-laser-line {
+  top: 540px;
+}
+
+:where(#stage) .preview-bar {
+  max-width: 1872px;
+}
+
+:where(#stage) .stage-titles-container {
+  top: calc(540px - var(--astro-size) / 2 - 24px);
+  width: 1600px;
+}
+
+:where(#stage) .welcome-editorial {
+  width: 1600px;
+}
+
+:where(#stage) .welcome-title-en {
+  font-size: 52px;
+}
+
+:where(#stage) .welcome-title-cn {
+  font-size: 16px;
+}
+
+:where(#stage) .welcome-operator-name {
+  font-size: 76px;
+}
+
+:where(#stage) .welcome-subtitle-en {
+  font-size: 19px;
+}
+
+:where(#stage) .welcome-subtitle-cn {
+  font-size: 13px;
+}
+
+:where(#stage) .welcome-system-info {
+  font-size: 11px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Freeze All Transitions & Animations + Static Beat Cues / Peak States
+   -------------------------------------------------------------------------- */
+
+
+/* Blueprint Beat Cues (Static equivalents of motion.css beat-locked states) */
+:where(#stage) .blueprint-layer.is-cue-brackets .corner-bracket {
+  transform: scale(1.28);
+  border-color: var(--accent-primary);
+}
+
+:where(#stage) .blueprint-layer.is-cue-columns .blueprint-col {
+  border-color: rgba(var(--accent-rgb), 0.34);
+}
+
+:where(#stage) .blueprint-layer.is-cue-columns .bp-tick {
+  border-color: var(--accent-primary);
+}
+
+:where(#stage) .blueprint-layer.is-cue-scales .col-band-tick::before,
+:where(#stage) .blueprint-layer.is-cue-scales .col-band-tick::after {
+  transform: scaleX(2.4);
+  background: var(--accent-primary);
+}
+
+:where(#stage) .center-axis-layer.is-active .center-axis-rule {
+  background: rgba(var(--accent-rgb), 0.36);
+}
+
+:where(#stage) .center-axis-layer.is-active .center-scanline {
+  opacity: 1;
+  box-shadow: 0 0 14px 2px var(--accent-glow-strong);
+}
+
+/* Shot 2 Static Peak Pulse on #ubuntu-logo-svg.is-pulsing (no @keyframes) */
+:where(#stage) .ubuntu-logo-svg.is-pulsing #logo-outer-ring {
+  stroke-opacity: 0.68;
+  stroke-width: 2.2;
+  transform: scale(1.06);
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+:where(#stage) .ubuntu-logo-svg.is-pulsing #logo-arcs-pulse {
+  stroke-opacity: 1;
+  filter: drop-shadow(0 0 4px var(--accent-glow));
+}
+
+:where(#stage) .ubuntu-logo-svg.is-pulsing #logo-arc-pulse-1 {
+  stroke-dasharray: 38 100;
+  stroke-dashoffset: -12;
+  stroke-opacity: 1;
+}
+
+:where(#stage) .ubuntu-logo-svg.is-pulsing #logo-arc-pulse-2 {
+  stroke-dasharray: 38 100;
+  stroke-dashoffset: -28;
+  stroke-opacity: 0.92;
+}
+
+:where(#stage) .ubuntu-logo-svg.is-pulsing #logo-arc-pulse-3 {
+  stroke-dasharray: 38 100;
+  stroke-dashoffset: -44;
+  stroke-opacity: 0.72;
+}
+
+/* Astrolabe Static Ring / Spoke / Node / Hex States (from motion.css) */
+body[data-stage="auth-success-3"] :where(#stage) .astrolabe-ring-outer {
+  opacity: 1;
+  stroke-dashoffset: 18;
+}
+
+:where(#stage) .astrolabe-stage.is-mid-active .astrolabe-ring-mid,
+body[data-stage="auth-success-4"] :where(#stage) .astrolabe-ring-mid,
+body[data-stage="auth-success-5"] :where(#stage) .astrolabe-ring-mid,
+body[data-stage="dissolve"] :where(#stage) .astrolabe-ring-mid {
+  opacity: 0.9;
+  stroke-dashoffset: 28;
+}
+
+:where(#stage) .astrolabe-stage.is-inner-locked .astrolabe-ring-sub,
+body[data-stage="auth-success-4"] :where(#stage) .astrolabe-ring-sub,
+body[data-stage="auth-success-5"] :where(#stage) .astrolabe-ring-sub,
+body[data-stage="dissolve"] :where(#stage) .astrolabe-ring-sub {
+  opacity: 0.78;
+  stroke-dashoffset: 14;
+}
+
+:where(#stage) .astrolabe-stage.is-inner-locked .astrolabe-ring-inner,
+body[data-stage="auth-success-4"] :where(#stage) .astrolabe-ring-inner,
+body[data-stage="auth-success-5"] :where(#stage) .astrolabe-ring-inner,
+body[data-stage="dissolve"] :where(#stage) .astrolabe-ring-inner {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  stroke-width: 2.1px;
+}
+
+body[data-stage="auth-success-4"] :where(#stage) .astrolabe-ring-outer,
+body[data-stage="auth-success-5"] :where(#stage) .astrolabe-ring-outer,
+body[data-stage="dissolve"] :where(#stage) .astrolabe-ring-outer {
+  opacity: 1;
+  stroke-dashoffset: 12;
+}
+
+body[data-stage="auth-success-3"] :where(#stage) .astrolabe-spoke,
+body[data-stage="auth-success-4"] :where(#stage) .astrolabe-spoke,
+body[data-stage="auth-success-5"] :where(#stage) .astrolabe-spoke,
+body[data-stage="dissolve"] :where(#stage) .astrolabe-spoke {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+
+body[data-stage="auth-success-4"] :where(#stage) .astrolabe-node,
+body[data-stage="auth-success-5"] :where(#stage) .astrolabe-node,
+body[data-stage="dissolve"] :where(#stage) .astrolabe-node {
+  opacity: 1;
+  transform: scale(1);
+}
+
+body[data-stage="auth-success-4"] :where(#stage) .astrolabe-hex-frame,
+body[data-stage="auth-success-5"] :where(#stage) .astrolabe-hex-frame,
+body[data-stage="dissolve"] :where(#stage) .astrolabe-hex-frame {
+  opacity: 0.72;
+}
+
+:where(#stage) .astrolabe-stage.is-hex-glow .astrolabe-hex-frame {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px var(--accent-glow));
+}
+
+/* --------------------------------------------------------------------------
+   5. dev-editor.js Integration & Non-Blocking Visual Overlays
+   -------------------------------------------------------------------------- */
+#stage [data-layer] {
+  pointer-events: auto !important;
+  margin: 0;
+}
+
+#stage [data-layer="core-emblem"],
+#stage [data-layer="macro-orbital-arcs"] {
+  pointer-events: none !important;
+}
+
+:where(#stage) .iso-vignette {
+  z-index: 3;
+  pointer-events: none !important;
+}
+
+:where(#stage) .welcome-scrim {
+  z-index: 6;
+  pointer-events: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. GSAP Transition Isolation, Reduced Motion & Transparency Fallbacks
+   -------------------------------------------------------------------------- */
+#stage .iso-canvas,
+#stage .iso-vignette,
+#stage .welcome-scrim,
+#stage .watermark-stencil,
+#stage .blueprint-layer,
+#stage .blueprint-col,
+#stage .corner-bracket,
+#stage .bp-tick,
+#stage .col-band-tick::before,
+#stage .col-band-tick::after,
+#stage .brand-lockup,
+#stage .step-seg,
+#stage .hud-top-bar,
+#stage .top-telemetry-bar,
+#stage .avatar-hud,
+#stage .avatar-outer-sweep,
+#stage .avatar-square-frame,
+#stage .avatar-img,
+#stage .avatar-glitch-layer,
+#stage .avatar-laser-carrier,
+#stage .avatar-confirmed-tag,
+#stage .core-emblem-stage,
+#stage .ubuntu-logo-svg,
+#stage .emblem-ruler-stage,
+#stage .astrolabe-stage,
+#stage .auth-header-block,
+#stage .auth-orange-bar,
+#stage .auth-operator,
+#stage .auth-password-row,
+#stage .auth-form,
+#stage .auth-session-meta,
+#stage .input-row,
+#stage .pwd-dot,
+#stage .footer-left,
+#stage .footer-center,
+#stage .footer-center-fill,
+#stage .footer-right,
+#stage .footer-part1-right,
+#stage .footer-part2-progress,
+#stage .footer-caution-strip,
+#stage .loading-rail-fill,
+#stage .loading-rail-carrier,
+#stage .eq-bar,
+#stage .left-stage-rail,
+#stage .stage-rail-track-done,
+#stage .stage-rail-node,
+#stage .right-sub-rail,
+#stage .sub-rail-cursor,
+#stage .right-operator-dossier,
+#stage .right-battery-hud,
+#stage .gate-reticle,
+#stage .macro-orbital-arcs,
+#stage .lower-drafting-grid,
+#stage .identity-band,
+#stage .avatar-link-bridge,
+#stage .lower-telemetry-rule,
+#stage .diagonal-astrolabe-stage,
+#stage .diagonal-slash-band,
+#stage .slash-echo,
+#stage .coaxial-astrolabe-stage,
+#stage .coaxial-lock-banner,
+#stage .lock-chevron,
+#stage .lock-banner-cn-strip,
+#stage .cinema-letterbox,
+#stage .bottom-left-square,
+#stage .welcome-axial-stage,
+#stage .welcome-axis-line,
+#stage .welcome-char,
+#stage .welcome-status-dot,
+#stage .welcome-status-halo,
+#stage .welcome-meta-row,
+#stage .welcome-operator-corner,
+#stage .error-frame-pulse,
+#stage .v3-motion-conduit,
+#stage .vfx-sheen-bar,
+#stage .vfx-chromatic-pulse,
+#stage .v3-polarity-flash,
+#stage .v3-slanted-wipe,
+#v3-exit-overlay,
+#v3-exit-overlay .shutter-blade,
+#v3-exit-overlay .shutter-seam-laser,
+#v3-exit-overlay #v3-mosaic-canvas,
+#v3-exit-overlay .v3-fade-veil {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  #stage [data-layer="auth-password-row"] .password-box:focus-within .password-caret {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #identity-band {
+    background: #1A1A1D; /* solid opaque fallback */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

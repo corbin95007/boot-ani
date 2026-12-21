@@ -1,0 +1,1099 @@
+/* ==========================================================================
+   UBUNTU // RHINE TERMINAL OS V3 — Light Engineering Blueprint Theme
+   Strictly scoped under [data-theme="light"] / body[data-theme="light"].
+   Preserves 100% of dark-mode geometry, coordinates, and Ubuntu orange #E95420.
+   Loaded immediately AFTER v3-shots.css in index.html.
+   ========================================================================== */
+
+[data-theme="light"] {
+  --bg-canvas: #F1F2F4;
+  --bg-radial: radial-gradient(circle at 50% 44%, #F8F9FA 0%, #F1F2F4 62%, #E6E8ED 100%);
+  --bg-hud: #ECEEF1;
+  --bg-surface: rgba(255, 255, 255, 0.88);
+  --bg-surface-hud: rgba(246, 247, 249, 0.92);
+  --bg-input: rgba(255, 255, 255, 0.94);
+
+  --wireframe-stroke: rgba(20, 19, 22, 0.16);
+  --wireframe-subtle: rgba(20, 19, 22, 0.10);
+  --hud-line: rgba(20, 19, 22, 0.16);
+
+  --text-primary: #16161A;
+  --text-secondary: #4E5058;
+  --text-muted: #70737E;
+  --text-watermark: #16161A;
+  --watermark-opacity: 0.032;
+
+  --badge-invert-bg: #16161A;
+  --badge-invert-fg: #F5F6F8;
+
+  --logo-wireframe: #16161A;
+  --logo-tint-rgb: 20, 19, 22;
+  --arc-primary: #16161A;
+  --arc-secondary: rgba(20, 19, 22, 0.45);
+
+  --wave-bg: #F1F2F4;
+  --wave-top: #E4E7EC;
+  --wave-top-hi: #FFFFFF;
+  --wave-left: #CFD4DD;
+  --wave-right: #BCC2CC;
+  --wave-edge: rgba(20, 19, 22, 0.085);
+
+  --dissolve-block: #F1F2F4;
+  --dissolve-glyph: #4E5058;
+
+  --input-border: rgba(20, 19, 22, 0.24);
+  --avatar-frame-bg: linear-gradient(180deg, rgba(20, 19, 22, 0.02) 0%, rgba(20, 19, 22, 0.07) 100%);
+  --welcome-scrim: radial-gradient(ellipse at 54% 49%, rgba(241, 242, 244, 0.88) 0%, rgba(241, 242, 244, 0.42) 58%, transparent 100%);
+  --vignette-color: rgba(196, 200, 210, 0.42);
+}
+
+/* --------------------------------------------------------------------------
+   1. Base Viewport & Stage Shell
+   -------------------------------------------------------------------------- */
+html[data-theme="light"],
+body[data-theme="light"] {
+  background: #F1F2F4;
+  color: #16161A;
+}
+
+body[data-theme="light"] .v3-viewport,
+body[data-theme="light"] .studio-viewport {
+  background: var(--bg-radial);
+}
+
+body[data-theme="light"][data-stage^="auth-success"] .v3-viewport,
+body[data-theme="light"][data-shot="02"] .v3-viewport,
+body[data-theme="light"][data-shot="03"] .v3-viewport,
+body[data-theme="light"][data-shot="04"] .v3-viewport,
+body[data-theme="light"][data-shot="05"] .v3-viewport,
+body[data-theme="light"][data-stage^="auth-success"] .studio-viewport,
+body[data-theme="light"][data-shot="02"] .studio-viewport,
+body[data-theme="light"][data-shot="03"] .studio-viewport,
+body[data-theme="light"][data-shot="04"] .studio-viewport,
+body[data-theme="light"][data-shot="05"] .studio-viewport {
+  background: #ECEEF1;
+}
+
+body[data-theme="light"] #stage[data-canvas-stage] {
+  background: #ECEEF1;
+  box-shadow: 0 0 0 1px rgba(20, 19, 22, 0.14), 0 24px 64px rgba(20, 19, 22, 0.16);
+}
+
+body[data-theme="light"][data-stage="boot"] #stage[data-canvas-stage],
+body[data-theme="light"][data-stage="standby"] #stage[data-canvas-stage],
+body[data-theme="light"][data-stage="auth-error"] #stage[data-canvas-stage] {
+  background: var(--bg-radial);
+}
+
+/* --------------------------------------------------------------------------
+   2. Persistent Chassis, Brand, Rails, Footer & Controls
+   -------------------------------------------------------------------------- */
+body[data-theme="light"] #stage [data-layer="brand-lockup"] .brand-kicker {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage [data-layer="brand-lockup"] .brand-name-invert {
+  background: #16161A;
+  color: #F5F6F8;
+}
+
+body[data-theme="light"] #stage [data-layer="brand-lockup"] .brand-sub-tag {
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage [data-layer="brand-lockup"] .brand-meta {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage .step-seg {
+  background: rgba(20, 19, 22, 0.16);
+}
+
+body[data-theme="light"] #stage .step-seg.is-active,
+body[data-theme="light"] #stage .step-seg.is-done {
+  background: var(--accent-primary, #E95420);
+}
+
+body[data-theme="light"] #stage [data-layer="top-telemetry-bar"] {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage .top-telem-dot {
+  border-color: rgba(20, 19, 22, 0.42);
+  background: rgba(20, 19, 22, 0.14);
+}
+
+body[data-theme="light"] #stage .top-telem-line,
+body[data-theme="light"][data-shot="02"] #stage .top-telem-line,
+body[data-theme="light"][data-shot="03"] #stage .top-telem-line,
+body[data-theme="light"][data-shot="04"] #stage .top-telem-line,
+body[data-theme="light"][data-shot="05"] #stage .top-telem-line {
+  background: rgba(20, 19, 22, 0.14);
+}
+
+body[data-theme="light"] #stage .top-telem-tick,
+body[data-theme="light"][data-shot="02"] #stage .top-telem-tick,
+body[data-theme="light"][data-shot="03"] #stage .top-telem-tick,
+body[data-theme="light"][data-shot="04"] #stage .top-telem-tick,
+body[data-theme="light"][data-shot="05"] #stage .top-telem-tick {
+  background: rgba(20, 19, 22, 0.28);
+}
+
+/* Left stage rail */
+body[data-theme="light"] #stage .stage-rail-track {
+  background: rgba(20, 19, 22, 0.16);
+}
+
+body[data-theme="light"] #stage .stage-rail-node {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage .rail-marker {
+  border-color: rgba(20, 19, 22, 0.34);
+  background: #F1F2F4;
+}
+
+body[data-theme="light"] #stage .rail-tick {
+  background: rgba(20, 19, 22, 0.22);
+}
+
+body[data-theme="light"] #stage .rail-num {
+  color: #70737E;
+}
+
+body[data-theme="light"] #stage .rail-label-cn {
+  color: rgba(20, 19, 22, 0.45);
+}
+
+body[data-theme="light"] #stage .stage-rail-node.is-active {
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage .stage-rail-node.is-active .rail-label-cn {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage .stage-rail-node.is-done {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage .stage-rail-node.is-done .rail-marker {
+  border-color: rgba(20, 19, 22, 0.42);
+  background: rgba(20, 19, 22, 0.14);
+}
+
+body[data-theme="light"] #stage .stage-rail-node.is-done .rail-tick {
+  background: rgba(20, 19, 22, 0.34);
+}
+
+body[data-theme="light"] #stage .stage-rail-node.is-done .rail-num {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage .stage-rail-node.is-done .rail-label-cn {
+  color: #70737E;
+}
+
+/* Left archive metadata */
+body[data-theme="light"] #stage [data-layer="left-archive-meta"] {
+  color: #70737E;
+}
+
+body[data-theme="light"] #stage .archive-rule-top {
+  background: rgba(20, 19, 22, 0.16);
+}
+
+body[data-theme="light"] #stage .archive-rule-notch {
+  background: rgba(20, 19, 22, 0.45);
+}
+
+body[data-theme="light"] #stage .archive-k {
+  color: #70737E;
+}
+
+body[data-theme="light"] #stage .archive-v {
+  color: #16161A;
+}
+
+/* Right sub rail & blueprint columns */
+body[data-theme="light"] #stage .sub-rail-tl {
+  border-top-color: rgba(20, 19, 22, 0.36);
+  border-left-color: rgba(20, 19, 22, 0.36);
+}
+
+body[data-theme="light"] #stage .sub-rail-br {
+  border-bottom-color: rgba(20, 19, 22, 0.36);
+  border-right-color: rgba(20, 19, 22, 0.36);
+}
+
+body[data-theme="light"] #stage .sub-rail-num {
+  fill: rgba(20, 19, 22, 0.56);
+}
+
+body[data-theme="light"] #stage .sub-rail-num.is-accent {
+  fill: rgba(233, 84, 32, 0.88);
+}
+
+/* Operator Dossier */
+body[data-theme="light"] #stage .dossier-grid {
+  border-top-color: rgba(20, 19, 22, 0.18);
+  border-bottom-color: rgba(20, 19, 22, 0.18);
+}
+
+body[data-theme="light"] #stage .dossier-cell {
+  border-bottom-color: rgba(20, 19, 22, 0.10);
+}
+
+body[data-theme="light"] #stage .dossier-cell:nth-child(odd) {
+  border-right-color: rgba(20, 19, 22, 0.12);
+}
+
+body[data-theme="light"] #stage .dossier-k {
+  color: #70737E;
+}
+
+body[data-theme="light"] #stage .dossier-v {
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage .dossier-solid-bar {
+  background: rgba(20, 19, 22, 0.72);
+}
+
+body[data-theme="light"] #stage .dossier-barcode-svg {
+  fill: rgba(20, 19, 22, 0.74);
+}
+
+/* Battery HUD */
+body[data-theme="light"] #stage .battery-head {
+  border-bottom-color: rgba(20, 19, 22, 0.18);
+}
+
+body[data-theme="light"] #stage .battery-title {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage .battery-badge {
+  border-color: rgba(20, 19, 22, 0.28);
+  color: #16161A;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+body[data-theme="light"] #stage .battery-pct {
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage .battery-sub-stats {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage .battery-sub-dim {
+  color: #70737E;
+}
+
+body[data-theme="light"] #stage .battery-bar-frame {
+  border-color: rgba(20, 19, 22, 0.24);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+body[data-theme="light"] #stage .battery-seg.is-filled {
+  background: rgba(20, 19, 22, 0.82);
+}
+
+body[data-theme="light"] #stage .battery-seg.is-active {
+  background: var(--accent-primary, #E95420);
+}
+
+body[data-theme="light"] #stage .battery-seg.is-empty {
+  background: rgba(20, 19, 22, 0.12);
+}
+
+body[data-theme="light"] #stage .battery-scale-row {
+  color: #70737E;
+}
+
+body[data-theme="light"] #stage .battery-grid {
+  border-top-color: rgba(20, 19, 22, 0.14);
+}
+
+body[data-theme="light"] #stage .battery-cell:first-child {
+  border-right-color: rgba(20, 19, 22, 0.12);
+}
+
+body[data-theme="light"] #stage .battery-k {
+  color: #70737E;
+}
+
+body[data-theme="light"] #stage .battery-v {
+  color: #16161A;
+}
+
+/* Avatar HUD */
+body[data-theme="light"] #stage [data-layer="avatar-hud"] .avatar-meta-top {
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage [data-layer="avatar-hud"] .avatar-meta-bottom {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage [data-layer="avatar-hud"] .avatar-square-frame {
+  border-color: rgba(20, 19, 22, 0.30);
+  background: rgba(255, 255, 255, 0.82);
+}
+
+body[data-theme="light"] #stage [data-layer="avatar-hud"] .avatar-square-frame.is-empty {
+  border-color: rgba(20, 19, 22, 0.30);
+  background: rgba(255, 255, 255, 0.36);
+  --wire-tick: rgba(20, 19, 22, 0.42);
+  --wire-dash: rgba(20, 19, 22, 0.18);
+  --wire-axis: rgba(20, 19, 22, 0.14);
+}
+
+body[data-theme="light"] #stage [data-layer="avatar-hud"].is-verified .avatar-square-frame.is-empty {
+  border-color: var(--accent-primary);
+}
+
+body[data-theme="light"] #stage [data-layer="avatar-hud"] .avatar-outer-sweep {
+  opacity: 0.42;
+}
+
+body[data-theme="light"] #stage [data-layer="avatar-hud"] .reticle-bracket {
+  border-color: rgba(20, 19, 22, 0.48);
+}
+
+body[data-theme="light"] #stage [data-layer="avatar-hud"] .ticks-edge {
+  stroke: rgba(20, 19, 22, 0.46);
+}
+
+body[data-theme="light"] #stage [data-layer="avatar-hud"] .leader-line {
+  stroke: rgba(20, 19, 22, 0.42);
+}
+
+body[data-theme="light"] #stage [data-layer="avatar-hud"] .avatar-callout {
+  fill: #4E5058;
+}
+
+body[data-theme="light"] #stage [data-layer="avatar-hud"] .avatar-confirmed-tag {
+  background: #16161A;
+  color: #F5F6F8;
+  border-color: #16161A;
+}
+
+/* Ruler, reticle & SVG labels */
+body[data-theme="light"] #emblem-ruler-s1 .ruler-degree-labels text,
+body[data-theme="light"] #emblem-ruler-s2 .ruler-degree-labels text {
+  fill: rgba(20, 19, 22, 0.68);
+}
+
+body[data-theme="light"] .ruler-callout-text text,
+body[data-theme="light"] .ruler-core-label,
+body[data-theme="light"] .datum-axis-label,
+body[data-theme="light"] .gate-reticle-label,
+body[data-theme="light"] .avatar-link-label {
+  fill: rgba(20, 19, 22, 0.66);
+}
+
+body[data-theme="light"] .tangent-lock-tag text {
+  fill: #16161A;
+}
+
+body[data-theme="light"] .footer-caution-caption {
+  color: #70737E;
+}
+
+/* Footer */
+body[data-theme="light"] #stage [data-layer="footer-left"] .step-counter-label,
+body[data-theme="light"][data-shot="02"] #stage [data-layer="footer-left"] .step-counter-label,
+body[data-theme="light"][data-shot="03"] #stage [data-layer="footer-left"] .step-counter-label {
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage [data-layer="footer-left"] .eq-bar {
+  background: rgba(20, 19, 22, 0.56);
+}
+
+body[data-theme="light"] #stage [data-layer="footer-center"] .footer-center-prompt,
+body[data-theme="light"][data-shot="02"] #stage [data-layer="footer-center"] .footer-center-prompt,
+body[data-theme="light"][data-shot="03"] #stage [data-layer="footer-center"] .footer-center-prompt {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage .footer-center-track {
+  background: rgba(20, 19, 22, 0.14);
+}
+
+body[data-theme="light"] #stage [data-layer="footer-right"] .footer-powered-by,
+body[data-theme="light"][data-shot="02"] #stage [data-layer="footer-right"] .footer-powered-by,
+body[data-theme="light"][data-shot="03"] #stage [data-layer="footer-right"] .footer-powered-by {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage [data-layer="footer-right"] .ctrl-btn {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(20, 19, 22, 0.22);
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage [data-layer="footer-right"] .ctrl-btn:hover {
+  border-color: var(--accent-primary, #E95420);
+  background: #FFFFFF;
+}
+
+body[data-theme="light"] #stage [data-layer="footer-right"] .loading-label {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage [data-layer="footer-right"] .loading-value {
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage [data-layer="footer-right"] .loading-pct-sym {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage .loading-rail {
+  background: rgba(20, 19, 22, 0.14);
+}
+
+/* Hex Stream Matrix */
+body[data-theme="light"] #stage .matrix-idle-head {
+  border-bottom-color: rgba(20, 19, 22, 0.12);
+}
+
+body[data-theme="light"] #stage .matrix-idle-title {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage .matrix-idle-state {
+  color: #70737E;
+}
+
+body[data-theme="light"] #stage .matrix-idle-grid,
+body[data-theme="light"] #stage .hex-cell {
+  color: rgba(20, 19, 22, 0.28);
+}
+
+body[data-theme="light"] #stage .hex-cell.is-hot {
+  color: rgba(233, 84, 32, 0.82);
+}
+
+/* --------------------------------------------------------------------------
+   3. Shot 01 Auth Gate, Operator Card, Password Box & Button
+   -------------------------------------------------------------------------- */
+body[data-theme="light"] #stage [data-layer="auth-header"] .auth-title-en {
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage [data-layer="auth-header"] .auth-title-cn {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage [data-layer="auth-operator"] .operator-card {
+  border-color: rgba(20, 19, 22, 0.20);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 2px 10px rgba(20, 19, 22, 0.05);
+}
+
+body[data-theme="light"] #stage [data-layer="auth-operator"] .operator-card-name {
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage [data-layer="auth-operator"] .operator-card-status {
+  color: #70737E;
+}
+
+body[data-theme="light"] #stage [data-layer="auth-password-row"] .password-box {
+  border-color: rgba(20, 19, 22, 0.24);
+  border-left-color: var(--accent-primary, #E95420);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 10px rgba(20, 19, 22, 0.05);
+}
+
+body[data-theme="light"] #stage [data-layer="auth-password-row"] .password-box:focus-within {
+  border-color: rgba(233, 84, 32, 0.62);
+  border-left-color: var(--accent-primary, #E95420);
+}
+
+body[data-theme="light"] #stage [data-layer="auth-password-row"] .password-label {
+  color: #70737E;
+}
+
+body[data-theme="light"] #stage [data-layer="auth-password-row"] .password-bracket {
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage [data-layer="auth-password-row"] .pwd-dot {
+  background: #16161A;
+}
+
+body[data-theme="light"] #stage [data-layer="auth-password-row"] .grant-btn {
+  background: #16161A;
+  color: #F5F6F8;
+  border-color: #16161A;
+}
+
+body[data-theme="light"] #stage [data-layer="auth-password-row"] .grant-btn:hover {
+  background: var(--accent-primary, #E95420);
+  border-color: var(--accent-primary, #E95420);
+  color: #FFFFFF;
+}
+
+body[data-theme="light"] #stage [data-layer="auth-session-meta"] {
+  color: #4E5058;
+}
+
+/* --------------------------------------------------------------------------
+   4. Shot 02 Identity Verification Band & Lower Telemetry Rule
+   -------------------------------------------------------------------------- */
+body[data-theme="light"] #stage [data-layer="identity-band"] {
+  background: rgba(255, 255, 255, 0.92);
+  border-top-color: rgba(20, 19, 22, 0.20);
+  border-bottom-color: rgba(20, 19, 22, 0.20);
+  border-right-color: rgba(20, 19, 22, 0.16);
+  border-left-color: var(--accent-primary, #E95420);
+  box-shadow: 0 18px 48px rgba(20, 19, 22, 0.12);
+}
+
+body[data-theme="light"] #stage .band-scanline-hi {
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 19, 22, 0.035) 0%,
+    rgba(20, 19, 22, 0.01) 45%,
+    transparent 100%
+  );
+  border-bottom-color: rgba(20, 19, 22, 0.06);
+}
+
+body[data-theme="light"] #stage .band-tick-tr {
+  border-top-color: rgba(20, 19, 22, 0.56);
+  border-right-color: rgba(20, 19, 22, 0.56);
+}
+
+body[data-theme="light"] #stage .band-tick-br {
+  border-bottom-color: rgba(20, 19, 22, 0.56);
+  border-right-color: rgba(20, 19, 22, 0.56);
+}
+
+body[data-theme="light"] #stage .band-col-emblem {
+  border-right-color: rgba(20, 19, 22, 0.14);
+}
+
+body[data-theme="light"] #stage .band-user-label,
+body[data-theme="light"] #stage .band-eyebrow,
+body[data-theme="light"] #stage .band-title-cn,
+body[data-theme="light"] #stage .band-step,
+body[data-theme="light"] #stage .band-step.is-done,
+body[data-theme="light"] #stage .band-wave-readout {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage .band-title-en,
+body[data-theme="light"] #stage .band-telem-v,
+body[data-theme="light"] #stage .band-step.is-active,
+body[data-theme="light"] #stage .band-env-v,
+body[data-theme="light"] #stage .band-env-ready {
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage .band-title-sep,
+body[data-theme="light"] #stage .band-step-arrow {
+  color: rgba(20, 19, 22, 0.32);
+}
+
+body[data-theme="light"] #stage .band-telemetry-strip {
+  border-top-color: rgba(20, 19, 22, 0.14);
+  border-bottom-color: rgba(20, 19, 22, 0.14);
+}
+
+body[data-theme="light"] #stage .band-telem-cell {
+  border-right-color: rgba(20, 19, 22, 0.12);
+}
+
+body[data-theme="light"] #stage .band-telem-k,
+body[data-theme="light"] #stage .band-env-k {
+  color: #70737E;
+}
+
+body[data-theme="light"] #stage .band-step-tick {
+  border-color: rgba(20, 19, 22, 0.42);
+}
+
+body[data-theme="light"] #stage .band-step.is-done .band-step-tick {
+  border-color: rgba(20, 19, 22, 0.65);
+  background: rgba(20, 19, 22, 0.48);
+}
+
+body[data-theme="light"] #stage .band-col-env {
+  border-left-color: rgba(20, 19, 22, 0.14);
+}
+
+body[data-theme="light"] #stage .band-env-item {
+  border-bottom-color: rgba(20, 19, 22, 0.10);
+}
+
+body[data-theme="light"] #stage .band-env-status {
+  border-top-color: rgba(20, 19, 22, 0.16);
+}
+
+body[data-theme="light"] #stage .lower-rule-node {
+  border-color: rgba(20, 19, 22, 0.45);
+  background: #ECEEF1;
+}
+
+body[data-theme="light"] #stage .lower-rule-line {
+  background: rgba(20, 19, 22, 0.22);
+}
+
+body[data-theme="light"] #stage .lower-rule-readout {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage .lower-rule-end-node {
+  background: rgba(20, 19, 22, 0.48);
+}
+
+/* --------------------------------------------------------------------------
+   5. Shot 03 Diagonal Slash Band & Shot 04 Coaxial Lock Banner
+   -------------------------------------------------------------------------- */
+body[data-theme="light"] #stage .slash-echo-1 {
+  background: rgba(233, 84, 32, 0.26);
+  border-top-color: rgba(20, 19, 22, 0.22);
+  border-bottom-color: rgba(20, 19, 22, 0.22);
+}
+
+body[data-theme="light"] #stage .slash-echo-2 {
+  background: rgba(233, 84, 32, 0.12);
+}
+
+body[data-theme="light"] #stage [data-layer="diagonal-slash-band"] {
+  border-top-color: #16161A;
+  border-bottom-color: #16161A;
+  box-shadow: 0 16px 40px rgba(20, 19, 22, 0.20);
+}
+
+body[data-theme="light"] #stage .slash-notch-cut {
+  background: #ECEEF1;
+}
+
+body[data-theme="light"] .coaxial-astrolabe-svg {
+  filter: drop-shadow(0 8px 18px rgba(20, 19, 22, 0.12)) drop-shadow(0 0 12px rgba(233, 84, 32, 0.12));
+}
+
+body[data-theme="light"] #stage [data-layer="coaxial-lock-banner"] {
+  background: #18181D;
+  border-color: #16161A;
+  box-shadow: 0 14px 36px rgba(20, 19, 22, 0.20);
+}
+
+body[data-theme="light"] #stage .lock-banner-rail {
+  background: rgba(20, 19, 22, 0.46);
+}
+
+body[data-theme="light"] #stage .lock-banner-title {
+  color: #F5F6F8;
+}
+
+body[data-theme="light"] #stage .lock-banner-cn-strip {
+  background: rgba(255, 255, 255, 0.94);
+  border-top-color: rgba(20, 19, 22, 0.24);
+  border-bottom-color: rgba(20, 19, 22, 0.24);
+}
+
+body[data-theme="light"] #stage .lock-banner-cn-text {
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage [data-layer="bottom-left-square"] {
+  background: #141316;
+}
+
+body[data-theme="light"] #stage .cinema-letterbox {
+  background: #18181D;
+}
+
+/* Shot 04 dimming & dark-ink anchors on light background */
+body[data-theme="light"][data-shot="04"] #stage [data-layer="bp-col-left"],
+body[data-theme="light"][data-shot="04"] #stage [data-layer="bp-col-right"] {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+body[data-theme="light"][data-shot="04"] #stage [data-layer="right-sub-rail"] {
+  background: rgba(255, 255, 255, 0.36);
+}
+
+body[data-theme="light"][data-shot="04"] #stage .stage-rail-track {
+  background: rgba(20, 19, 22, 0.28);
+}
+
+body[data-theme="light"][data-shot="04"] #stage #stage-rail-track-done,
+body[data-theme="light"][data-shot="04"] #stage .stage-rail-track-done {
+  background: rgba(20, 19, 22, 0.65);
+  stroke: rgba(20, 19, 22, 0.65);
+}
+
+body[data-theme="light"][data-shot="04"] #stage .stage-rail-node.is-done {
+  color: #4E5058;
+}
+
+body[data-theme="light"][data-shot="04"] #stage .stage-rail-node.is-active {
+  color: #16161A;
+}
+
+body[data-theme="light"][data-shot="04"] #stage .stage-rail-node.is-active .rail-marker {
+  background: #16161A;
+}
+
+body[data-theme="light"][data-shot="04"] #stage .stage-rail-node.is-active .rail-tick {
+  background: rgba(20, 19, 22, 0.65);
+}
+
+body[data-theme="light"][data-shot="04"] #stage .stage-rail-node.is-active .rail-num {
+  color: #16161A;
+}
+
+body[data-theme="light"][data-shot="04"] #stage .stage-rail-node.is-active .rail-label-cn {
+  color: #4E5058;
+}
+
+body[data-theme="light"][data-shot="04"] #stage [data-layer="brand-lockup"] .brand-kicker,
+body[data-theme="light"][data-shot="04"] #stage [data-layer="brand-lockup"] .brand-sub-tag,
+body[data-theme="light"][data-shot="04"] #stage [data-layer="brand-lockup"] .brand-meta {
+  color: #16161A;
+}
+
+body[data-theme="light"][data-shot="04"] #stage [data-layer="brand-lockup"] .brand-name-invert {
+  background: #16161A;
+  color: #F5F6F8;
+}
+
+body[data-theme="light"][data-shot="04"] #stage [data-layer="brand-lockup"] .step-seg {
+  background: rgba(20, 19, 22, 0.18);
+}
+
+body[data-theme="light"][data-shot="04"] #stage [data-layer="brand-lockup"] .step-seg.is-done,
+body[data-theme="light"][data-shot="04"] #stage [data-layer="brand-lockup"] .step-seg.is-active {
+  background: #16161A;
+}
+
+body[data-theme="light"][data-shot="04"] #stage [data-layer="avatar-hud"] .avatar-meta-top,
+body[data-theme="light"][data-shot="04"] #stage [data-layer="avatar-hud"] .avatar-meta-bottom {
+  color: #16161A;
+}
+
+body[data-theme="light"][data-shot="04"] #stage [data-layer="avatar-hud"] .hud-square-glyph {
+  background: #16161A;
+}
+
+body[data-theme="light"][data-shot="04"] #stage [data-layer="avatar-hud"] .avatar-square-frame {
+  border-color: #16161A;
+  box-shadow: 0 0 12px rgba(20, 19, 22, 0.12);
+}
+
+body[data-theme="light"][data-shot="04"] #stage [data-layer="avatar-hud"] .avatar-square-frame.is-empty {
+  border-color: #16161A;
+  background: rgba(255, 255, 255, 0.48);
+  --wire-tick: rgba(22, 22, 26, 0.56);
+  --wire-dash: rgba(22, 22, 26, 0.26);
+  --wire-axis: rgba(22, 22, 26, 0.20);
+}
+
+body[data-theme="light"][data-shot="04"] #stage [data-layer="avatar-hud"] .ticks-edge {
+  stroke: rgba(20, 19, 22, 0.56);
+}
+
+body[data-theme="light"][data-shot="04"] #stage [data-layer="avatar-hud"] .ticks-right {
+  stroke: #16161A;
+}
+
+body[data-theme="light"][data-shot="04"] #stage [data-layer="avatar-hud"] .reticle-bracket {
+  border-color: #16161A;
+}
+
+body[data-theme="light"][data-shot="04"] #stage [data-layer="avatar-hud"] .avatar-confirmed-tag {
+  background: #16161A;
+  color: #F5F6F8;
+  border-color: #16161A;
+}
+
+body[data-theme="light"][data-shot="04"] #stage .battery-head,
+body[data-theme="light"][data-shot="04"] #stage .battery-grid {
+  border-color: rgba(20, 19, 22, 0.24);
+}
+
+body[data-theme="light"][data-shot="04"] #stage .battery-title,
+body[data-theme="light"][data-shot="04"] #stage .battery-pct,
+body[data-theme="light"][data-shot="04"] #stage .battery-v,
+body[data-theme="light"][data-shot="04"] #stage .battery-badge {
+  color: #16161A;
+}
+
+body[data-theme="light"][data-shot="04"] #stage .battery-badge {
+  border-color: rgba(20, 19, 22, 0.65);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+body[data-theme="light"][data-shot="04"] #stage .battery-live-dot {
+  background: #16161A;
+}
+
+body[data-theme="light"][data-shot="04"] #stage .battery-sub-stats,
+body[data-theme="light"][data-shot="04"] #stage .battery-sub-dim,
+body[data-theme="light"][data-shot="04"] #stage .battery-k,
+body[data-theme="light"][data-shot="04"] #stage .battery-scale-row {
+  color: #4E5058;
+}
+
+body[data-theme="light"][data-shot="04"] #stage .battery-bar-frame {
+  border-color: rgba(20, 19, 22, 0.56);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+body[data-theme="light"][data-shot="04"] #stage .battery-seg.is-filled,
+body[data-theme="light"][data-shot="04"] #stage .battery-seg.is-active {
+  background: #16161A;
+}
+
+body[data-theme="light"][data-shot="04"] #stage .battery-seg.is-empty {
+  background: transparent;
+  border-color: rgba(20, 19, 22, 0.28);
+}
+
+body[data-theme="light"][data-shot="04"] #stage .battery-cell:first-child {
+  border-right-color: rgba(20, 19, 22, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   6. Shot 05 Welcome Stage & Transition/Exit VFX
+   -------------------------------------------------------------------------- */
+body[data-theme="light"] #stage .welcome-wordmark {
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage .welcome-axis-line {
+  background: rgba(20, 19, 22, 0.36);
+}
+
+body[data-theme="light"] #stage .welcome-axis-tick {
+  background: rgba(20, 19, 22, 0.44);
+}
+
+body[data-theme="light"] #stage .welcome-meta-left,
+body[data-theme="light"] #stage .welcome-meta-right {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage .meta-sep {
+  color: rgba(20, 19, 22, 0.42);
+}
+
+body[data-theme="light"] #stage .operator-micro-label {
+  color: #70737E;
+}
+
+body[data-theme="light"] #stage .operator-name-display {
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage .vfx-chromatic-pulse {
+  mix-blend-mode: multiply;
+}
+
+body[data-theme="light"] #stage .v3-slanted-wipe {
+  background: #F1F2F4;
+}
+
+body[data-theme="light"] #preview-desktop-reveal {
+  background:
+    radial-gradient(circle at 24% 28%, rgba(233, 84, 32, 0.16), transparent 46%),
+    radial-gradient(circle at 78% 72%, rgba(119, 33, 111, 0.14), transparent 52%),
+    linear-gradient(135deg, #F6F4F2 0%, #ECEEF1 52%, #E1E4EA 100%);
+}
+
+body[data-theme="light"] #v3-exit-overlay .shutter-blade {
+  background: #E8EAEE;
+}
+
+body[data-theme="light"] #v3-exit-overlay .v3-fade-veil {
+  background: #F1F2F4;
+}
+
+/* --------------------------------------------------------------------------
+   7. Power Modal
+   -------------------------------------------------------------------------- */
+body[data-theme="light"] #stage #power-modal {
+  background: rgba(20, 19, 22, 0.36);
+}
+
+body[data-theme="light"] #stage #power-modal .power-modal-card {
+  background: #FFFFFF;
+  border-color: rgba(20, 19, 22, 0.18);
+  border-top-color: var(--accent-primary, #E95420);
+  box-shadow: 0 24px 64px rgba(20, 19, 22, 0.22);
+}
+
+body[data-theme="light"] #stage #power-modal .power-modal-header {
+  border-bottom-color: rgba(20, 19, 22, 0.12);
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage #power-modal .power-close-btn {
+  border-color: rgba(20, 19, 22, 0.22);
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage #power-modal .power-close-btn:hover {
+  border-color: var(--accent-primary, #E95420);
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage #power-modal .power-modal-desc {
+  color: #4E5058;
+}
+
+body[data-theme="light"] #stage #power-modal .power-choice-btn {
+  background: #F6F7F9;
+  border-color: rgba(20, 19, 22, 0.20);
+  color: #16161A;
+}
+
+body[data-theme="light"] #stage #power-modal .power-choice-btn:hover {
+  background: rgba(233, 84, 32, 0.10);
+  border-color: var(--accent-primary, #E95420);
+}
+
+body[data-theme="light"] #stage #power-modal .power-choice-danger:hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: #EF4444;
+}
+
+body[data-theme="light"] #stage #power-modal .power-confirm-btns .grant-btn {
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   8. Inline SVG Neutral Color Mapping (preserves #E95420 orange & <mask> defs)
+   -------------------------------------------------------------------------- */
+/* Neutral white/light-grey strokes -> deep ink grey */
+body[data-theme="light"] #stage svg [stroke^="rgba(242, 243, 245"],
+body[data-theme="light"] #stage svg [stroke^="rgba(239, 234, 223"],
+body[data-theme="light"] #stage svg [stroke="#F2F3F5"],
+body[data-theme="light"] #stage svg [stroke="#B4BAC4"],
+body[data-theme="light"] #stage svg [stroke="#A6ACB6"],
+body[data-theme="light"] #stage svg [stroke="#A4AAB4"],
+body[data-theme="light"] #stage svg [stroke="#9AA0AA"],
+body[data-theme="light"] #stage svg [stroke="#969CA6"],
+body[data-theme="light"] #stage svg [stroke="#8E949E"] {
+  stroke: rgba(20, 19, 22, 0.44);
+}
+
+/* Stronger strokes retain higher ink contrast */
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.09)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.11)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.12)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.14)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.15)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.16)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.17)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.18)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.19)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.20)"],
+body[data-theme="light"] #stage svg [stroke="rgba(239, 234, 223, 0.16)"] {
+  stroke: rgba(20, 19, 22, 0.18);
+}
+
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.22)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.24)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.26)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.28)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.30)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.32)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.34)"],
+body[data-theme="light"] #stage svg [stroke="rgba(239, 234, 223, 0.22)"],
+body[data-theme="light"] #stage svg [stroke="rgba(239, 234, 223, 0.28)"],
+body[data-theme="light"] #stage svg [stroke="rgba(239, 234, 223, 0.34)"],
+body[data-theme="light"] #stage svg [stroke="#8E949E"] {
+  stroke: rgba(20, 19, 22, 0.30);
+}
+
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.52)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.54)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.56)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.58)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.62)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.68)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.72)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.78)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.88)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.92)"],
+body[data-theme="light"] #stage svg [stroke="rgba(242, 243, 245, 0.95)"],
+body[data-theme="light"] #stage svg [stroke="#B4BAC4"],
+body[data-theme="light"] #stage svg [stroke="#A6ACB6"],
+body[data-theme="light"] #stage svg [stroke="#A4AAB4"],
+body[data-theme="light"] #stage svg [stroke="#F2F3F5"] {
+  stroke: rgba(20, 19, 22, 0.68);
+}
+
+/* Warm-white motion conduit glint strokes -> crisp orange-slate highlight */
+body[data-theme="light"] #stage svg [stroke="#FFF2E8"],
+body[data-theme="light"] #stage svg [stroke="rgba(255, 238, 224, 0.86)"],
+body[data-theme="light"] #stage svg [stroke="rgba(255, 238, 224, 0.88)"],
+body[data-theme="light"] #stage svg [stroke="rgba(255, 244, 238, 0.72)"],
+body[data-theme="light"] #stage svg [stroke="rgba(255, 246, 240, 0.92)"] {
+  stroke: rgba(20, 19, 22, 0.72);
+}
+
+/* Neutral white/light-grey fills -> dark ink */
+body[data-theme="light"] #stage svg [fill^="rgba(242, 243, 245"],
+body[data-theme="light"] #stage svg [fill="#F2F3F5"],
+body[data-theme="light"] #stage svg [fill="#B4BAC4"] {
+  fill: rgba(20, 19, 22, 0.64);
+}
+
+body[data-theme="light"] #stage svg [fill="rgba(242, 243, 245, 0.018)"] {
+  fill: rgba(20, 19, 22, 0.03);
+}
+
+body[data-theme="light"] #stage svg [fill="rgba(255, 255, 255, 0.035)"] {
+  fill: rgba(20, 19, 22, 0.04);
+}
+
+/* Dark interior SVG fills (hollow nodes, lock keyhole, tangent-lock card, friend node cores) -> light paper */
+body[data-theme="light"] #stage svg [fill="#141316"],
+body[data-theme="light"] #stage svg [fill="#111114"],
+body[data-theme="light"] #stage svg [fill="#0d0d10"] {
+  fill: #ECEEF1;
+}
+
+body[data-theme="light"] #stage svg [fill="rgba(20, 19, 22, 0.92)"] {
+  fill: rgba(255, 255, 255, 0.94);
+}
+
+body[data-theme="light"] #stage svg [fill="rgba(22, 22, 26, 0.72)"] {
+  fill: rgba(246, 247, 249, 0.88);
+}
+
+/* Keep lock chevron secondary polygon dark-ink against light backdrop outside banner */
+body[data-theme="light"] #stage .lock-chevron polygon[fill="#F2F3F5"] {
+  fill: #16161A;
+}
+
+body[data-theme="light"] #stage .vfx-sheen-identity {
+  background: linear-gradient(
+    90deg,
+    rgba(233, 84, 32, 0) 0%,
+    rgba(233, 84, 32, 0.14) 44%,
+    rgba(20, 19, 22, 0.10) 50%,
+    rgba(233, 84, 32, 0.18) 62%,
+    rgba(233, 84, 32, 0) 100%
+  );
+}
+
+/* Reduced transparency fallback */
+@media (prefers-reduced-transparency: reduce) {
+  body[data-theme="light"] #identity-band {
+    background: #FFFFFF;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

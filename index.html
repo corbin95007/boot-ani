@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+
+<html data-avatar-filter="mono-blueprint" data-pacing="full" data-stage="standby" data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UBUNTU // BOOT-ANI</title>
+<link href="./assets/ubuntu-logo.svg" rel="icon" type="image/svg+xml"/>
+<link href="./src/css/tokens.css?v=3.3.2" rel="stylesheet"/>
+<link href="./src/css/layout.css?v=3.3.2" rel="stylesheet"/>
+<link href="./src/v3/css/v3-bridge.css?v=3.3.2" rel="stylesheet"/>
+<link href="./src/v3/css/v3-shots.css?v=3.3.2" rel="stylesheet"/>
+<link href="./src/v3/css/v3-light-theme.css?v=3.3.2" rel="stylesheet"/></head>
+<body data-avatar-filter="mono-blueprint" data-layout-rev="20261216-6" data-pacing="full" data-stage="standby" data-theme="dark">
+<!-- Inline SVG Filter Pipelines (Portrait Grading Presets) -->
+<svg aria-hidden="true" class="svg-defs" focusable="false" height="0" width="0">
+<defs>
+<!-- Preset 1: Cool Cyan-Slate Industrial Duotone -->
+<filter color-interpolation-filters="sRGB" id="avatar-filter-duotone-cyan">
+<fecolormatrix result="luma" type="matrix" values="
+          0.2126 0.7152 0.0722 0 0
+          0.2126 0.7152 0.0722 0 0
+          0.2126 0.7152 0.0722 0 0
+          0      0      0      1 0"></fecolormatrix>
+<fecomponenttransfer in="luma">
+<fefuncr tablevalues="0.06 0.14 0.34 0.66 0.88" type="table"></fefuncr>
+<fefuncg tablevalues="0.08 0.21 0.48 0.77 0.94" type="table"></fefuncg>
+<fefuncb tablevalues="0.11 0.27 0.56 0.84 0.97" type="table"></fefuncb>
+</fecomponenttransfer>
+</filter>
+<!-- Preset 2: Warm Amber Terminal Phosphor -->
+<filter color-interpolation-filters="sRGB" id="avatar-filter-amber-terminal">
+<fecolormatrix result="luma" type="matrix" values="
+          0.2126 0.7152 0.0722 0 0
+          0.2126 0.7152 0.0722 0 0
+          0.2126 0.7152 0.0722 0 0
+          0      0      0      1 0"></fecolormatrix>
+<fecomponenttransfer in="luma">
+<fefuncr tablevalues="0.08 0.28 0.68 0.92 0.99" type="table"></fefuncr>
+<fefuncg tablevalues="0.05 0.14 0.35 0.58 0.80" type="table"></fefuncg>
+<fefuncb tablevalues="0.03 0.06 0.14 0.26 0.48" type="table"></fefuncb>
+</fecomponenttransfer>
+</filter>
+<!-- Preset 3: High-Contrast Monochrome Blueprint -->
+<filter color-interpolation-filters="sRGB" id="avatar-filter-mono-blueprint">
+<fecolormatrix result="luma" type="matrix" values="
+          0.2126 0.7152 0.0722 0 0
+          0.2126 0.7152 0.0722 0 0
+          0.2126 0.7152 0.0722 0 0
+          0      0      0      1 0"></fecolormatrix>
+<fecomponenttransfer in="luma">
+<fefuncr tablevalues="0.06 0.18 0.44 0.72 0.90" type="table"></fefuncr>
+<fefuncg tablevalues="0.06 0.19 0.45 0.73 0.91" type="table"></fefuncg>
+<fefuncb tablevalues="0.07 0.21 0.47 0.75 0.93" type="table"></fefuncb>
+</fecomponenttransfer>
+</filter>
+<!-- Preset 4: Clean Low-Saturation Native HUD -->
+<filter color-interpolation-filters="sRGB" id="avatar-filter-clean-hud">
+<fecolormatrix result="soft" type="saturate" values="0.72"></fecolormatrix>
+<fecomponenttransfer in="soft">
+<fefuncr intercept="-0.02" slope="1.06" type="linear"></fefuncr>
+<fefuncg intercept="-0.02" slope="1.06" type="linear"></fefuncg>
+<fefuncb intercept="-0.01" slope="1.08" type="linear"></fefuncb>
+</fecomponenttransfer>
+</filter>
+<!-- Stage 3A Error Chromatic Aberration Split Filters -->
+<filter color-interpolation-filters="sRGB" id="avatar-glitch-red">
+<fecolormatrix type="matrix" values="
+          1.2 0   0   0 0.08
+          0   0.1 0   0 0
+          0   0   0.1 0 0
+          0   0   0   1 0"></fecolormatrix>
+</filter>
+<filter color-interpolation-filters="sRGB" id="avatar-glitch-cyan">
+<fecolormatrix type="matrix" values="
+          0.1 0   0   0 0
+          0   1.1 0   0 0.04
+          0   0   1.2 0 0.08
+          0   0   0   1 0"></fecolormatrix>
+</filter>
+</defs>
+</svg>
+<div class="studio-viewport">
+<div data-canvas-stage="" id="stage">
+<main class="greeter-root" id="greeter-root">
+<!-- Optional Custom Standby Static Background (configured via config.standbyBackground) -->
+<div aria-hidden="true" class="standby-bg-layer" id="standby-bg-layer"></div>
+<!-- 3D Isometric Prism Wave Canvas (hidden in Stage 2 standby) -->
+<canvas aria-hidden="true" class="iso-canvas" id="iso-canvas"></canvas>
+<div aria-hidden="true" class="iso-vignette"></div>
+<div aria-hidden="true" class="welcome-scrim"></div>
+<!-- Subtle Architectural Watermark -->
+<div aria-hidden="true" class="watermark-stencil" data-layer="bg-watermark" data-layer-name="UBUNTU 水印">UBUNTU</div>
+<!-- Central Horizontal Datum Axis & Crosshairs (strictly behind auth-gate) -->
+<div aria-hidden="true" class="center-datum-axis" data-layer="center-datum-axis" data-layer-name="中央水平基准轴与十字准星">
+<svg class="center-datum-svg" preserveaspectratio="none" viewbox="0 0 1020 28">
+<line stroke="rgba(242, 243, 245, 0.16)" stroke-width="1" x1="0" x2="1020" y1="10" y2="10"></line>
+<!-- Symmetric fine ticks along datum -->
+<path d="M40 7V13M80 7V13M120 7V13M160 7V13M200 7V13M240 7V13M816 7V13M856 7V13M896 7V13M936 7V13M976 7V13" fill="none" stroke="rgba(242, 243, 245, 0.20)" stroke-width="0.9"></path>
+<!-- Crosshair + markers at ends & open quarter-wings -->
+<path d="M8 5V15M3 10H13 M255 6V14M251 10H259 M820 6V14M816 10H824 M1012 5V15M1007 10H1017" fill="none" stroke="rgba(242, 243, 245, 0.34)" stroke-width="1"></path>
+<text class="datum-axis-label" data-bind="resolution" text-anchor="start" x="18" y="24">1920 × 1080</text>
+<text class="datum-axis-label" data-bind="drmMode" text-anchor="end" x="1002" y="24">drm / kms</text>
+</svg>
+</div>
+<!-- Macro Orbital Drafting Arcs & Tangent Lock Node (low-z right architectural sweep) -->
+<div aria-hidden="true" class="macro-orbital-arcs" data-layer="macro-orbital-arcs" data-layer-name="中右大跨度轨道弧与锁节点">
+<svg class="macro-orbital-svg" preserveaspectratio="none" viewbox="0 0 900 1080">
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="orbital-fade-grad" x1="0" x2="0" y1="0" y2="1080">
+<stop offset="0%" stop-color="#000000"></stop>
+<stop offset="10.2%" stop-color="#ffffff"></stop>
+<stop offset="89.8%" stop-color="#ffffff"></stop>
+<stop offset="100%" stop-color="#000000"></stop>
+</lineargradient>
+<mask height="1080" id="orbital-fade-mask" maskunits="userSpaceOnUse" width="900" x="0" y="0">
+<rect fill="url(#orbital-fade-grad)" height="1080" width="900" x="0" y="0"></rect>
+</mask>
+</defs>
+<g mask="url(#orbital-fade-mask)">
+<!-- Concentric Drafting Arcs centered at (1258.7, 540), outer arc coaxial with core-emblem (184.65, 177.1) -->
+<path d="M 463.42 1086.58 A 965.0 965.0 0 0 1 349.05 862.12 M 335.87 822.14 A 965.0 965.0 0 0 1 294.18 570.31 M 294.18 509.69 A 965.0 965.0 0 0 1 335.87 257.86 M 349.05 217.88 A 965.0 965.0 0 0 1 463.42 -6.58" fill="none" stroke="rgba(242, 243, 245, 0.11)" stroke-width="1"></path>
+<path d="M 364.04 1080.00 A 1045.0 1045.0 0 0 1 364.04 0.00" fill="none" stroke="rgba(242, 243, 245, 0.14)" stroke-dasharray="4 6" stroke-width="1"></path>
+<path d="M 261.87 1080.00 A 1133.7 1133.7 0 0 1 261.87 0.00" fill="none" stroke="rgba(242, 243, 245, 0.16)" stroke-width="1"></path>
+<path d="M 261.87 1080.00 A 1133.7 1133.7 0 0 1 261.87 0.00" fill="none" id="orbital-trail-glow" opacity="0" pathLength="1" stroke="rgba(233, 84, 32, 0.55)" stroke-dasharray="0 2" stroke-dashoffset="0" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M 261.87 1080.00 A 1133.7 1133.7 0 0 1 261.87 0.00" fill="none" id="orbital-trail-core" opacity="0" pathLength="1" stroke="rgba(255, 244, 238, 0.72)" stroke-dasharray="0 2" stroke-dashoffset="0" stroke-linecap="round" stroke-width="1.2"></path>
+<!-- Outward Radial Scale Ticks along Outer Arc (r=1133.7, 2° minor / 10° major) -->
+<path d="M257.7 1072.2L253.3 1074.6M239.7 1037.0L235.2 1039.2M223.0 1001.1L218.4 1003.2M207.6 964.7L202.9 966.6M180.5 890.3L175.7 891.9M168.9 852.5L164.1 853.9M158.7 814.3L153.8 815.5M149.8 775.7L144.9 776.7M136.0 697.8L131.1 698.5M131.2 658.5L126.2 659.0M127.8 619.1L122.8 619.4M125.7 579.6L120.7 579.7M125.7 500.4L120.7 500.3M127.8 460.9L122.8 460.6M131.2 421.5L126.2 421.0M136.0 382.2L131.1 381.5M149.8 304.3L144.9 303.3M158.7 265.7L153.8 264.5M168.9 227.5L164.1 226.1M180.5 189.7L175.7 188.1M207.6 115.3L202.9 113.4M223.0 78.9L218.4 76.8M239.7 43.0L235.2 40.8M257.7 7.8L253.3 5.4" fill="none" stroke="rgba(242, 243, 245, 0.14)" stroke-width="0.8"></path>
+<path d="M193.4 927.7L184.0 931.2M142.2 736.9L132.4 738.6M125.0 540.0L115.0 540.0M142.2 343.1L132.4 341.4M193.4 152.3L184.0 148.8" fill="none" stroke="rgba(242, 243, 245, 0.28)" stroke-width="1"></path>
+</g>
+<!-- Square × Circle Resonance: 3 Square Coordinate Anchors aligned with right-sub-rail datum levels (38% y=421.7, 50% y=540.0, 81% y=852.7) -->
+<rect class="orbital-anchor-node" data-anchor-y="421.7" fill="#141316" height="4" stroke="rgba(233, 84, 32, 0.80)" stroke-width="1" width="4" x="129.19" y="419.7"></rect>
+<line stroke="rgba(233, 84, 32, 0.34)" stroke-width="0.9" x1="136.2" x2="170.0" y1="421.7" y2="421.7"></line>
+<line stroke="rgba(233, 84, 32, 0.28)" stroke-width="0.9" x1="434.0" x2="444.0" y1="421.7" y2="421.7"></line>
+<rect class="orbital-anchor-node" data-anchor-y="540.0" fill="rgba(242, 243, 245, 0.72)" height="4" width="4" x="123.00" y="538.0"></rect>
+<line stroke="rgba(242, 243, 245, 0.24)" stroke-width="0.9" x1="130.0" x2="164.0" y1="540.0" y2="540.0"></line>
+<line stroke="rgba(242, 243, 245, 0.20)" stroke-width="0.9" x1="434.0" x2="444.0" y1="540.0" y2="540.0"></line>
+<rect class="orbital-anchor-node" data-anchor-y="852.7" fill="#141316" height="4" stroke="rgba(242, 243, 245, 0.68)" stroke-width="1" width="4" x="166.98" y="850.7"></rect>
+<line stroke="rgba(242, 243, 245, 0.24)" stroke-width="0.9" x1="174.0" x2="208.0" y1="852.7" y2="852.7"></line>
+<line stroke="rgba(242, 243, 245, 0.20)" stroke-width="0.9" x1="434.0" x2="444.0" y1="852.7" y2="852.7"></line>
+<!-- Open-Canvas Registration Crosshairs (+) -->
+<path class="orbital-crosshair" d="M385.0 315.0V325.0M380.0 320.0H390.0" fill="none" stroke="rgba(242, 243, 245, 0.24)" stroke-width="1"></path>
+<path class="orbital-crosshair" d="M370.0 535.0V545.0M365.0 540.0H375.0" fill="none" stroke="rgba(242, 243, 245, 0.24)" stroke-width="1"></path>
+<path class="orbital-crosshair" d="M385.0 755.0V765.0M380.0 760.0H390.0" fill="none" stroke="rgba(242, 243, 245, 0.24)" stroke-width="1"></path>
+<!-- Orange Tangent Lock Node Coaxial with core-emblem center (184.65, 177.1) + 26x26 L-Bracket Reticle -->
+<g id="orbital-tangent-lock"><path d="M171.65 169.1V164.1H176.65 M192.65 164.1H197.65V169.1 M171.65 185.1V190.1H176.65 M192.65 190.1H197.65V185.1" fill="none" stroke="rgba(233, 84, 32, 0.55)" stroke-width="1"></path><rect fill="#E95420" height="16" width="16" x="176.65" y="169.1"></rect><rect fill="#141316" height="3" width="3" x="183.15" y="175.6"></rect><polyline fill="none" points="197.65,164.1 233.65,128.0 266.0,128.0" stroke="rgba(233, 84, 32, 0.72)" stroke-width="1"></polyline><g class="tangent-lock-tag">
+<rect fill="rgba(20, 19, 22, 0.92)" height="24" stroke="rgba(242, 243, 245, 0.28)" stroke-width="1" width="132" x="266" y="116"></rect>
+<rect fill="#E95420" height="24" width="3" x="266" y="116"></rect>
+<text data-bind="securityTag" x="277" y="131.8">snapd // AppArmor</text>
+</g></g>
+<!-- Sleek Dark Bordered Micro-Tag -->
+</svg>
+</div>
+<!-- Lower-Center Auxiliary Drafting Grid (Area 1 / 2 / 3B, z-index 6) -->
+<div aria-hidden="true" class="lower-drafting-grid" data-layer="lower-drafting-grid" data-layer-name="中下辅助基准线网">
+<svg class="lower-drafting-svg" preserveaspectratio="none" viewbox="0 0 800 492">
+<!-- Area 1 Primary Horizontal Axis (stageY = 771.35, coaxial with emblem-ruler 0° center) -->
+<rect fill="none" height="4" stroke="rgba(242, 243, 245, 0.30)" stroke-width="0.9" width="4" x="190" y="205.35"></rect>
+<path d="M 194.0 207.35 H 323.4 M 343.4 207.35 H 706.86" fill="none" stroke="rgba(242, 243, 245, 0.14)" stroke-width="0.9"></path>
+<!-- 40px micro ticks along Area 1 primary horizontal axis (aligned to stageX = 733.4 grid) -->
+<path d="M 213.4 204.85 V 209.85 M 253.4 204.85 V 209.85 M 293.4 204.85 V 209.85 M 373.4 204.85 V 209.85 M 413.4 204.85 V 209.85 M 453.4 204.85 V 209.85 M 493.4 204.85 V 209.85 M 533.4 204.85 V 209.85 M 573.4 204.85 V 209.85 M 613.4 204.85 V 209.85 M 653.4 204.85 V 209.85 M 693.4 204.85 V 209.85" fill="none" stroke="rgba(242, 243, 245, 0.17)" stroke-width="0.85"></path>
+<rect fill="#141316" height="4" stroke="rgba(242, 243, 245, 0.45)" stroke-width="0.9" width="4" x="706.86" y="205.35"></rect>
+<!-- Area 1 Vertical Central Datum (stageX = 733.4, centerline of auth-password-row & footer-center) -->
+<path d="M 333.4 9.40 V 197.35 M 333.4 217.35 V 405.00" fill="none" stroke="rgba(242, 243, 245, 0.11)" stroke-dasharray="3 5" stroke-width="0.9"></path>
+<!-- Central Registration Crosshair (16x16 hairs + 4x4 orange hollow square) -->
+<path d="M 325.4 207.35 H 329.4 M 337.4 207.35 H 341.4 M 333.4 199.35 V 203.35 M 333.4 211.35 V 215.35" fill="none" stroke="rgba(242, 243, 245, 0.22)" stroke-width="0.9"></path>
+<rect fill="none" height="4" id="lower-datum-core-sq" stroke="rgba(233, 84, 32, 0.65)" stroke-width="1" width="4" x="331.4" y="205.35"></rect>
+<!-- Lower datum stem below footer-center down to center-datum-axis line (stageY = 1043.10) -->
+<line stroke="rgba(242, 243, 245, 0.12)" stroke-width="0.9" x1="333.4" x2="333.4" y1="452.40" y2="479.10"></line>
+<path d="M 329.4 479.10 H 337.4 M 333.4 475.10 V 483.10" fill="none" stroke="rgba(242, 243, 245, 0.22)" stroke-width="0.9"></path>
+<!-- Area 1 Secondary Echo Traces (auth-password-row right edge stageX = 993.4 & 81% datum stageY = 852.70) -->
+<line stroke="rgba(242, 243, 245, 0.09)" stroke-dasharray="3 5" stroke-width="0.85" x1="593.4" x2="593.4" y1="9.40" y2="442.40"></line>
+<line stroke="rgba(242, 243, 245, 0.09)" stroke-dasharray="3 5" stroke-width="0.85" x1="136.0" x2="726.98" y1="288.70" y2="288.70"></line>
+<!-- Crossing + ticks on secondary traces -->
+<path d="M 589.9 207.35 H 596.9 M 593.4 203.85 V 210.85 M 589.9 288.70 H 596.9 M 593.4 285.20 V 292.20 M 329.9 288.70 H 336.9 M 333.4 285.20 V 292.20" fill="none" stroke="rgba(242, 243, 245, 0.19)" stroke-width="0.85"></path>
+<!-- Area 2 Progress Bar Flanking Lines (coaxial with .footer-center-track centerline stageY = 1006.40) -->
+<!-- Left flank: footer-center left (593.4) - 14px -> 270° vertical axis (411.45) -> 90° up to 14.25px below 270° label -->
+<path d="M 179.4 442.40 H 12.95 M 11.45 440.90 V 391.00" fill="none" stroke="rgba(242, 243, 245, 0.15)" stroke-width="0.9"></path>
+<path d="M 53.4 439.90 V 444.90 M 93.4 439.90 V 444.90 M 133.4 439.90 V 444.90" fill="none" stroke="rgba(242, 243, 245, 0.17)" stroke-width="0.85"></path>
+<rect fill="none" height="3" stroke="rgba(242, 243, 245, 0.34)" stroke-width="0.9" width="3" x="9.95" y="440.90"></rect>
+<!-- Right flank: footer-center right (873.4) + 14.6px -> outer orbital arc intersection (1185.38, 1006.40) -->
+<line stroke="rgba(242, 243, 245, 0.15)" stroke-width="0.9" x1="488.0" x2="783.38" y1="442.40" y2="442.40"></line>
+<path d="M 533.4 439.90 V 444.90 M 573.4 439.90 V 444.90 M 613.4 439.90 V 444.90 M 653.4 439.90 V 444.90 M 693.4 439.90 V 444.90 M 733.4 439.90 V 444.90 M 773.4 439.90 V 444.90" fill="none" stroke="rgba(242, 243, 245, 0.17)" stroke-width="0.85"></path>
+<path d="M 589.4 442.40 H 597.4 M 593.4 438.40 V 446.40" fill="none" stroke="rgba(242, 243, 245, 0.22)" stroke-width="0.9"></path>
+<rect fill="#141316" height="4" stroke="rgba(242, 243, 245, 0.45)" stroke-width="0.9" width="4" x="783.38" y="440.40"></rect>
+</svg>
+</div>
+<!-- Blueprint Grid Layer (Corners + Left Silent Anchor Col + Right Single Telemetry Col) -->
+<div aria-hidden="true" class="blueprint-layer">
+<div class="corner-bracket corner-tl" data-layer="corner-tl" data-layer-name="左上角标"></div>
+<div class="corner-bracket corner-tr" data-layer="corner-tr" data-layer-name="右上角标"></div>
+<div class="corner-bracket corner-bl" data-layer="corner-bl" data-layer-name="左下角标"></div>
+<div class="corner-bracket corner-br" data-layer="corner-br" data-layer-name="右下角标"></div>
+<div class="blueprint-col blueprint-col-left" data-layer="bp-col-left" data-layer-name="左栏蓝图框">
+<span class="bp-tick bp-tick-tl"></span>
+<span class="bp-tick bp-tick-br"></span>
+</div>
+<div class="blueprint-col blueprint-col-right" data-layer="bp-col-right" data-layer-name="右栏蓝图框">
+<span class="bp-tick bp-tick-tl"></span>
+<span class="bp-tick bp-tick-br"></span>
+<span class="col-band-tick col-band-tick-upper"></span>
+<span class="col-band-tick col-band-tick-lower"></span>
+<!-- 16x8 Hexadecimal Matrix Stream Container (Stage 3B-3 only) -->
+<div class="hex-stream-mount" id="hex-stream-mount"></div>
+</div>
+</div>
+<!-- Top Full-Span Standby Telemetry Bar -->
+<div aria-hidden="true" class="top-telemetry-bar" data-layer="top-telemetry-bar" data-layer-name="顶部遥测栏">
+<div class="top-telem-left">
+<span class="top-telem-glyph"></span>
+<span>Greeter // login gateway</span>
+</div>
+<div class="top-telem-line">
+<span class="top-telem-tick"></span>
+<span class="top-telem-tick"></span>
+<span class="top-telem-tick"></span>
+</div>
+<div class="top-telem-right">
+<span class="top-telem-dot"></span>
+<span>Canonical · <span id="clock-text">2026.12.16 13:00:00</span></span>
+</div>
+</div>
+<!-- Left Column Vertical Stage Progress Rail (below brand-lockup) -->
+<aside aria-label="Authentication Stages" class="left-stage-rail" data-layer="left-stage-rail" data-layer-name="左栏阶段进程轨">
+<div aria-hidden="true" class="stage-rail-track"></div>
+<div aria-hidden="true" class="stage-rail-track-done" id="stage-rail-track-done"></div>
+<div class="stage-rail-node is-active">
+<span class="rail-marker"></span>
+<span class="rail-tick"></span>
+<span class="rail-num">01</span>
+<div class="rail-text-stack">
+<span class="rail-label">Access</span>
+<span class="rail-label-cn">访问许可</span>
+</div>
+</div>
+<div class="stage-rail-node">
+<span class="rail-marker"></span>
+<span class="rail-tick"></span>
+<span class="rail-num">02</span>
+<div class="rail-text-stack">
+<span class="rail-label">Identity</span>
+<span class="rail-label-cn">身份确认</span>
+</div>
+</div>
+<div class="stage-rail-node">
+<span class="rail-marker"></span>
+<span class="rail-tick"></span>
+<span class="rail-num">03</span>
+<div class="rail-text-stack">
+<span class="rail-label">Request</span>
+<span class="rail-label-cn">需求接收</span>
+</div>
+</div>
+<div class="stage-rail-node">
+<span class="rail-marker"></span>
+<span class="rail-tick"></span>
+<span class="rail-num">04</span>
+<div class="rail-text-stack">
+<span class="rail-label">Matrix</span>
+<span class="rail-label-cn">权限矩阵</span>
+</div>
+</div>
+<div class="stage-rail-node">
+<span class="rail-marker"></span>
+<span class="rail-tick"></span>
+<span class="rail-num">05</span>
+<div class="rail-text-stack">
+<span class="rail-label">Verified</span>
+<span class="rail-label-cn">验证完成</span>
+</div>
+</div>
+</aside>
+<!-- Left Column Bottom Node Archive Metadata -->
+<div class="left-archive-meta" data-layer="left-archive-meta" data-layer-name="左栏节点档案信息">
+<div aria-hidden="true" class="archive-rule-top"><span class="archive-rule-notch"></span></div>
+<div class="archive-meta-row"><span class="archive-k">kernel //</span> <span class="archive-v" data-bind="kernel">Linux 6.14</span></div>
+<div class="archive-meta-row"><span class="archive-k">init //</span> <span class="archive-v" data-bind="initSystem">systemd 257</span></div>
+<div class="archive-meta-row"><span class="archive-k">pkg //</span> <span class="archive-v" data-bind="pkgManager">apt · snap</span></div>
+</div>
+<!-- Right Inner Auxiliary Scale Rail (left of bp-col-right) -->
+<div aria-hidden="true" class="right-sub-rail" data-layer="right-sub-rail" data-layer-name="右栏内侧辅助刻度栏">
+<span class="sub-rail-corner sub-rail-tl"></span>
+<span class="sub-rail-corner sub-rail-br"></span>
+<div aria-hidden="true" class="sub-rail-cursor" id="sub-rail-cursor"></div>
+<svg class="sub-rail-svg" preserveaspectratio="none" viewbox="0 0 40 1002">
+<path d="M35 22H40M35 32H40M35 42H40M35 52H40M35 72H40M35 82H40M35 92H40M35 102H40M35 122H40M35 132H40M35 142H40M35 152H40M35 172H40M35 182H40M35 192H40M35 202H40M35 222H40M35 232H40M35 242H40M35 252H40M35 272H40M35 282H40M35 292H40M35 302H40M35 322H40M35 332H40M35 342H40M35 352H40M35 372H40M35 392H40M35 402H40M35 422H40M35 432H40M35 442H40M35 452H40M35 472H40M35 482H40M35 492H40M35 502H40M35 522H40M35 532H40M35 542H40M35 552H40M35 572H40M35 582H40M35 592H40M35 602H40M35 622H40M35 632H40M35 642H40M35 652H40M35 672H40M35 682H40M35 692H40M35 702H40M35 722H40M35 732H40M35 742H40M35 752H40M35 772H40M35 782H40M35 792H40M35 802H40M35 822H40M35 832H40M35 842H40M35 852H40M35 872H40M35 882H40M35 892H40M35 902H40M35 922H40M35 932H40M35 942H40M35 952H40M35 972H40M35 982H40M35 992H40" fill="none" stroke="rgba(242, 243, 245, 0.16)" stroke-width="0.9"></path>
+<path d="M30 12H40M30 62H40M30 112H40M30 162H40M30 212H40M30 262H40M30 312H40M30 362H40M30 412H40M30 462H40M30 512H40M30 562H40M30 612H40M30 662H40M30 712H40M30 762H40M30 862H40M30 912H40M30 962H40" fill="none" stroke="rgba(242, 243, 245, 0.28)" stroke-width="1"></path>
+<!-- Golden-ratio & endpoint datum lines matching bp-col-right -->
+<line id="sub-rail-datum-38" stroke="rgba(233, 84, 32, 0.55)" stroke-width="1" x1="22" x2="40" y1="382.8" y2="382.8"></line>
+<line stroke="rgba(242, 243, 245, 0.45)" stroke-width="1" x1="22" x2="40" y1="813.8" y2="813.8"></line>
+<text class="sub-rail-num" text-anchor="middle" x="13" y="18">00</text>
+<text class="sub-rail-num is-accent" text-anchor="middle" x="12" y="386">38</text>
+<text class="sub-rail-num" text-anchor="middle" x="12" y="817">81</text>
+<text class="sub-rail-num" text-anchor="middle" x="14" y="990">100</text>
+</svg>
+</div>
+<!-- Top-Center Optical Gate Reticle (coaxial above auth-gate) -->
+<div aria-hidden="true" class="gate-reticle" data-layer="gate-reticle" data-layer-name="中上光学准星环">
+<svg class="gate-reticle-svg" viewbox="0 0 240 240">
+<defs>
+<mask id="gate-reticle-ring-mask">
+<rect fill="#ffffff" height="240" width="240" x="0" y="0"></rect>
+<rect fill="#000000" height="20" width="136" x="52" y="165"></rect>
+</mask>
+</defs>
+<!-- Three 120° Broken Outer Sector Arcs (r=96) -->
+<path d="M 184.24 48.66 A 96 96 0 0 1 184.24 191.34 M 149.67 211.30 A 96 96 0 0 1 26.10 139.96 M 26.10 100.04 A 96 96 0 0 1 149.67 28.70" fill="none" pathLength="1" stroke="rgba(242, 243, 245, 0.34)" stroke-width="1.2"></path>
+<!-- Radial Sector End Ticks -->
+<path d="M 181.56 51.63 L 186.91 45.69 M 181.56 188.37 L 186.91 194.31 M 148.43 207.50 L 150.90 215.11 M 30.01 139.13 L 22.19 140.79 M 30.01 100.87 L 22.19 99.21 M 148.43 32.50 L 150.90 24.89" fill="none" stroke="rgba(242, 243, 245, 0.42)" stroke-width="1"></path>
+<!-- Inner Dashed Circle (r=70, masked around label) & Precision Ring (r=42) -->
+<circle cx="120" cy="120" fill="none" id="gate-reticle-ring" mask="url(#gate-reticle-ring-mask)" pathLength="1" r="70" stroke="rgba(242, 243, 245, 0.20)" stroke-dasharray="2.5 4.5" stroke-width="0.9"></circle>
+<circle cx="120" cy="120" fill="none" pathLength="1" r="42" stroke="rgba(242, 243, 245, 0.14)" stroke-width="0.9"></circle>
+<!-- Hairline Crosshairs with Center Gap & Label Gap -->
+<path d="M 12 120 H 106 M 134 120 H 228 M 120 12 V 106 M 120 134 V 165 M 120 185 V 228" fill="none" stroke="rgba(242, 243, 245, 0.16)" stroke-width="0.9"></path>
+<!-- Orbital Marker Ticks at 60° / 180° / 300° -->
+<path d="M 165.00 197.94 L 171.00 208.33 M 30.00 120.00 L 18.00 120.00 M 165.00 42.06 L 171.00 31.67" fill="none" stroke="rgba(242, 243, 245, 0.56)" stroke-width="1.1"></path>
+<circle cx="168.00" cy="203.14" fill="rgba(242, 243, 245, 0.65)" r="1.6"></circle>
+<circle cx="24.00" cy="120.00" fill="rgba(242, 243, 245, 0.65)" r="1.6"></circle>
+<circle cx="168.00" cy="36.86" fill="rgba(242, 243, 245, 0.65)" r="1.6"></circle>
+<!-- Center Micro-Dot -->
+<circle cx="120" cy="120" fill="#E95420" id="gate-reticle-dot" r="2.5"></circle>
+<text class="gate-reticle-label" data-bind="networkShort" text-anchor="middle" x="120" y="178">wlan0 · 5 GHz</text>
+</svg>
+</div>
+<!-- Right Column Operator Dossier & Deterministic Barcode -->
+<section aria-label="System Profile" class="right-operator-dossier" data-layer="right-operator-dossier" data-layer-name="右栏操作员档案与条码">
+<div class="dossier-grid">
+<div class="dossier-cell">
+<span class="dossier-k">Shell</span>
+<span class="dossier-v" data-bind="shell">bash 5.2</span>
+</div>
+<div class="dossier-cell">
+<span class="dossier-k">FS</span>
+<span class="dossier-v" data-bind="filesystem">ext4</span>
+</div>
+<div class="dossier-cell">
+<span class="dossier-k">Group</span>
+<span class="dossier-v" data-bind="group">sudo</span>
+</div>
+<div class="dossier-cell">
+<span class="dossier-k">Realm</span>
+<span class="dossier-v" data-bind="realm">pam_unix</span>
+</div>
+</div>
+<div class="dossier-bars">
+<span class="dossier-solid-bar"></span>
+<svg aria-hidden="true" class="dossier-stripe-svg" height="4" viewbox="0 0 64 4" width="64">
+<defs>
+<pattern height="6" id="dossier-diag-pat" patterntransform="rotate(-45)" patternunits="userSpaceOnUse" width="6">
+<rect fill="rgba(242, 243, 245, 0.56)" height="6" width="2.8"></rect>
+</pattern>
+</defs>
+<rect fill="url(#dossier-diag-pat)" height="4" width="64"></rect>
+</svg>
+</div>
+<svg aria-hidden="true" class="dossier-barcode-svg" preserveaspectratio="none" viewbox="0 0 320 26">
+<rect height="25" width="3.4" x="0.0" y="1"></rect><rect height="20" width="1.5" x="5.2" y="1"></rect><rect height="20" width="4.8" x="8.7" y="1"></rect><rect height="20" width="2.8" x="15.5" y="1"></rect><rect height="20" width="1.5" x="20.1" y="1"></rect><rect height="20" width="3.4" x="23.6" y="1"></rect><rect height="25" width="1.8" x="29.0" y="1"></rect><rect height="20" width="4.8" x="32.8" y="1"></rect><rect height="20" width="1.8" x="40.0" y="1"></rect><rect height="25" width="1.5" x="43.8" y="1"></rect><rect height="20" width="1.8" x="47.1" y="1"></rect><rect height="20" width="4.8" x="52.1" y="1"></rect><rect height="20" width="1.8" x="58.9" y="1"></rect><rect height="20" width="3.4" x="63.9" y="1"></rect><rect height="20" width="2.2" x="70.5" y="1"></rect><rect height="25" width="2.8" x="75.9" y="1"></rect><rect height="25" width="2.8" x="81.9" y="1"></rect><rect height="20" width="2.2" x="87.1" y="1"></rect><rect height="20" width="3.4" x="92.5" y="1"></rect><rect height="20" width="1.8" x="99.1" y="1"></rect><rect height="20" width="2.2" x="102.9" y="1"></rect><rect height="20" width="1.8" x="106.9" y="1"></rect><rect height="20" width="3.4" x="111.1" y="1"></rect><rect height="25" width="3.4" x="117.7" y="1"></rect><rect height="20" width="1.8" x="123.1" y="1"></rect><rect height="25" width="1.5" x="127.3" y="1"></rect><rect height="20" width="4.8" x="132.0" y="1"></rect><rect height="20" width="1.8" x="140.0" y="1"></rect><rect height="20" width="2.2" x="144.2" y="1"></rect><rect height="20" width="2.2" x="149.6" y="1"></rect><rect height="20" width="2.2" x="153.6" y="1"></rect><rect height="20" width="4.8" x="157.8" y="1"></rect><rect height="20" width="2.8" x="165.8" y="1"></rect><rect height="20" width="1.5" x="170.4" y="1"></rect><rect height="25" width="1.8" x="173.7" y="1"></rect><rect height="20" width="3.4" x="177.5" y="1"></rect><rect height="20" width="4.8" x="182.7" y="1"></rect><rect height="25" width="4.8" x="189.9" y="1"></rect><rect height="25" width="1.8" x="196.5" y="1"></rect><rect height="25" width="1.8" x="201.5" y="1"></rect><rect height="25" width="4.8" x="206.5" y="1"></rect><rect height="25" width="2.2" x="213.7" y="1"></rect><rect height="20" width="2.8" x="217.7" y="1"></rect><rect height="20" width="3.4" x="222.9" y="1"></rect><rect height="20" width="2.2" x="228.1" y="1"></rect><rect height="20" width="3.4" x="232.7" y="1"></rect><rect height="20" width="3.4" x="237.9" y="1"></rect><rect height="25" width="3.4" x="243.1" y="1"></rect><rect height="20" width="4.8" x="248.5" y="1"></rect><rect height="20" width="2.8" x="255.7" y="1"></rect><rect height="20" width="1.8" x="260.9" y="1"></rect><rect height="20" width="2.2" x="264.7" y="1"></rect><rect height="20" width="3.4" x="270.1" y="1"></rect><rect height="20" width="1.8" x="275.3" y="1"></rect><rect height="20" width="1.8" x="279.5" y="1"></rect><rect height="20" width="1.8" x="283.1" y="1"></rect><rect height="20" width="2.8" x="288.1" y="1"></rect><rect height="20" width="3.4" x="292.7" y="1"></rect><rect height="20" width="4.8" x="298.5" y="1"></rect><rect height="20" width="1.8" x="306.5" y="1"></rect><rect height="20" width="4.8" x="310.7" y="1"></rect>
+<rect fill="#E95420" height="26" id="dossier-barcode-scan" opacity="0" width="2" x="0" y="0"></rect>
+</svg>
+</section>
+<!-- Right Column Battery Telemetry HUD -->
+<section aria-label="Battery Telemetry" class="right-battery-hud" data-layer="right-battery-hud" data-layer-name="右栏电池状态">
+<div class="battery-head">
+<span class="battery-title" data-bind="batteryTitle">Battery // bat0</span>
+<span class="battery-badge"><span aria-hidden="true" class="battery-live-dot"></span><span data-bind="batteryBadge">AC online</span></span>
+</div>
+<div class="battery-readout-row">
+<div class="battery-pct" data-bind="batteryPercent">92%</div>
+<div class="battery-sub-stats">
+<div data-bind="batteryRemaining">3h 48m rem</div>
+<div class="battery-sub-dim" data-bind="batteryPowerDetail">48.2 Wh · 11.4 V</div>
+</div>
+</div>
+<div class="battery-bar-wrap">
+<div aria-hidden="true" class="battery-bar-frame">
+<span class="battery-seg is-filled"></span>
+<span class="battery-seg is-filled"></span>
+<span class="battery-seg is-filled"></span>
+<span class="battery-seg is-filled"></span>
+<span class="battery-seg is-filled"></span>
+<span class="battery-seg is-filled"></span>
+<span class="battery-seg is-filled"></span>
+<span class="battery-seg is-filled"></span>
+<span class="battery-seg is-active"></span>
+<span class="battery-seg is-empty"></span>
+</div>
+<div class="battery-scale-row">
+<span>0%</span>
+<span>50%</span>
+<span>100%</span>
+</div>
+</div>
+<div class="battery-grid">
+<div class="battery-cell">
+<span class="battery-k">Profile</span>
+<span class="battery-v" data-bind="batteryProfile">balanced</span>
+</div>
+<div class="battery-cell">
+<span class="battery-k">Temp</span>
+<span class="battery-v" data-bind="batteryTemp">34.2°C</span>
+</div>
+</div>
+</section>
+<!-- Bottom-Right Caution Diagonal Stripe Strip (above footer-right) -->
+<div aria-hidden="true" class="footer-caution-strip" data-layer="footer-caution-strip" data-layer-name="右下警示斜纹细带">
+<svg class="footer-caution-svg" preserveaspectratio="none" viewbox="0 0 346 4">
+<defs>
+<pattern height="12" id="footer-caution-pat" patterntransform="rotate(-45)" patternunits="userSpaceOnUse" width="12">
+<rect fill="rgba(233, 84, 32, 0.55)" height="12" width="5.5"></rect>
+</pattern>
+</defs>
+<rect fill="url(#footer-caution-pat)" height="4" width="346"></rect>
+</svg>
+<div class="footer-caution-caption">Local login · authorized only</div>
+</div>
+<!-- Top-Left Brand Lockup & 6-Segment Step Strip -->
+<header class="brand-lockup" data-layer="brand-lockup" data-layer-name="左上品牌标识">
+<div class="brand-kicker" data-bind="osCodename" id="brand-kicker">Resolute Raccoon</div>
+<div class="brand-title-row">
+<span class="brand-name-invert" data-bind="osName">UBUNTU</span>
+<span class="brand-sub-tag" data-bind="osVersion">26.04 LTS</span>
+</div>
+<div class="brand-meta" id="brand-meta">uptime · <span id="uptime-text">00:11:42</span></div>
+<div aria-label="Authentication Steps" class="step-segments">
+<span class="step-seg is-active" data-seg="1"></span>
+<span class="step-seg" data-seg="2"></span>
+<span class="step-seg" data-seg="3"></span>
+<span class="step-seg" data-seg="4"></span>
+<span class="step-seg" data-seg="5"></span>
+<span class="step-seg" data-seg="6"></span>
+</div>
+</header>
+<!-- Stage 3B Split Top Telemetry Ticks (hidden in standby) -->
+<div class="hud-top-bar" id="hud-top-bar">
+<div class="hud-top-left">
+<span class="hud-square-glyph"></span>
+<span id="hud-top-status">ACCESS GRANTED // BOOT SEQUENCE</span>
+</div>
+<div class="hud-top-right">
+<span class="hud-live-dot"></span>
+<span id="hud-live-meta">LIVE —</span>
+</div>
+</div>
+<!-- Top-Right Uncropped Square Metrology Portrait HUD (Standby Unverified State) -->
+<section aria-label="Operator Identity Telemetry" class="avatar-hud is-empty" data-layer="avatar-hud" data-layer-name="右上头像 HUD" id="avatar-hud">
+<svg aria-hidden="true" class="avatar-outer-sweep" viewbox="0 0 400 400">
+<path class="avatar-sweep-echo" d="M 315.74 51.85 A 188 188 0 0 1 315.74 348.15 M 84.26 348.15 A 188 188 0 0 1 84.26 51.85" fill="none" stroke="rgba(242, 243, 245, 0.78)" stroke-width="1"></path>
+<path class="avatar-sweep-ticks" d="M 312.66 55.79 L 318.82 47.91 M 312.66 344.21 L 318.82 352.09 M 87.34 344.21 L 81.18 352.09 M 87.34 55.79 L 81.18 47.91" fill="none" stroke="rgba(242, 243, 245, 0.68)" stroke-width="1"></path>
+<path class="avatar-sweep-echo-inner" d="M 340.27 90.41 A 178 178 0 0 1 340.27 309.59 M 59.73 309.59 A 178 178 0 0 1 59.73 90.41" fill="none" id="avatar-sweep-dash" stroke="rgba(242, 243, 245, 0.52)" stroke-dasharray="3 5" stroke-width="0.9"></path>
+<line stroke="rgba(242, 243, 245, 0.62)" stroke-width="1" x1="8" x2="17" y1="200" y2="200"></line>
+<circle cx="388" cy="200" fill="#E95420" id="avatar-sweep-dot" r="4.2"></circle>
+</svg>
+<div class="avatar-meta-top">
+<span data-bind="operatorId" id="avatar-op-id">op-01</span>
+<span class="hud-square-glyph"></span>
+<span data-bind="operatorRole" id="avatar-op-label">Sys operator</span>
+</div>
+<div class="avatar-reticle-box">
+<div class="reticle-bracket rb-tl"></div>
+<div class="reticle-bracket rb-tr"></div>
+<div class="reticle-bracket rb-bl"></div>
+<div class="reticle-bracket rb-br"></div>
+<div class="avatar-square-frame is-empty" id="avatar-square-frame">
+<div class="avatar-backdrop"></div>
+<div class="avatar-stage-inner">
+<img alt="Operator Portrait" class="avatar-img" draggable="false" hidden="" id="avatar-hud-img"/>
+<img alt="" aria-hidden="true" class="avatar-glitch-layer avatar-glitch-r" draggable="false" hidden="" id="avatar-glitch-r"/>
+<img alt="" aria-hidden="true" class="avatar-glitch-layer avatar-glitch-c" draggable="false" hidden="" id="avatar-glitch-c"/>
+</div>
+<div aria-hidden="true" class="avatar-fx-bounds">
+<div class="avatar-scan-overlay"></div>
+<div class="avatar-laser-carrier" id="avatar-laser-carrier">
+<div class="avatar-laser-beam" id="avatar-laser-beam"></div>
+</div>
+</div>
+<svg aria-hidden="true" class="avatar-reticle-ticks" viewbox="0 0 120 120">
+<g class="ticks-edge ticks-top">
+<line stroke-width="1" x1="30" x2="30" y1="0" y2="4"></line>
+<line stroke-width="1.2" x1="60" x2="60" y1="0" y2="5"></line>
+<line stroke-width="1" x1="90" x2="90" y1="0" y2="4"></line>
+</g>
+<g class="ticks-edge ticks-bottom">
+<line stroke-width="1" x1="30" x2="30" y1="116" y2="120"></line>
+<line stroke-width="1.2" x1="60" x2="60" y1="115" y2="120"></line>
+<line stroke-width="1" x1="90" x2="90" y1="116" y2="120"></line>
+</g>
+<g class="ticks-edge ticks-left">
+<line stroke-width="1" x1="0" x2="4" y1="20" y2="20"></line>
+<line stroke-width="1" x1="0" x2="4" y1="40" y2="40"></line>
+<line stroke-width="1.2" x1="0" x2="5.5" y1="60" y2="60"></line>
+<line stroke-width="1" x1="0" x2="4" y1="80" y2="80"></line>
+<line stroke-width="1" x1="0" x2="4" y1="100" y2="100"></line>
+</g>
+<g class="ticks-edge ticks-right">
+<line stroke-width="1" x1="116" x2="120" y1="20" y2="20"></line>
+<line stroke-width="1" x1="116" x2="120" y1="40" y2="40"></line>
+<line stroke-width="1.2" x1="114.5" x2="120" y1="60" y2="60"></line>
+<line stroke-width="1" x1="116" x2="120" y1="80" y2="80"></line>
+<line stroke-width="1" x1="116" x2="120" y1="100" y2="100"></line>
+</g>
+</svg>
+</div>
+<svg aria-hidden="true" class="avatar-leader-lines" viewbox="-60 -15 240 150">
+<line class="leader-line line-0" x1="0" x2="-10" y1="24" y2="14"></line>
+<line class="leader-line line-1" x1="120" x2="130" y1="24" y2="14"></line>
+<line class="leader-line line-2" x1="120" x2="130" y1="92" y2="102"></line>
+<line class="leader-line line-3" x1="0" x2="-10" y1="92" y2="102"></line>
+<text class="avatar-callout callout-1" text-anchor="end" x="-13" y="16">
+<tspan class="callout-number">01</tspan>
+<tspan class="callout-label" dx="3" font-size="7" letter-spacing="1">IRIS</tspan>
+</text>
+<text class="avatar-callout callout-2" text-anchor="start" x="133" y="16">
+<tspan class="callout-number">02</tspan>
+<tspan class="callout-label" dx="3" font-size="7" letter-spacing="1">GEOM</tspan>
+</text>
+<text class="avatar-callout callout-3" text-anchor="start" x="133" y="104">
+<tspan class="callout-number">03</tspan>
+<tspan class="callout-label" dx="3" font-size="7" letter-spacing="1">THERM</tspan>
+</text>
+<text class="avatar-callout callout-4" text-anchor="end" x="-13" y="104">
+<tspan class="callout-number">04</tspan>
+<tspan class="callout-label" dx="3" font-size="7" letter-spacing="1">ID</tspan>
+</text>
+</svg>
+<div class="avatar-confirmed-tag" id="avatar-confirmed-tag">ID CONFIRMED</div>
+</div>
+<div class="avatar-meta-bottom">
+<div class="avatar-mag" data-bind="avatarArch">Profile · x86_64</div>
+</div>
+</section>
+<!-- Stage Titles Container (hidden in standby) -->
+<div aria-hidden="true" class="stage-titles-container" id="stage-titles-container">
+<div class="stage-title-pair" data-stage="auth-success-1">
+<h2 class="stage-title-en">IDENTITY VERIFIED</h2>
+<p class="stage-title-cn">身份已确认</p>
+</div>
+<div class="stage-title-pair" data-stage="auth-success-2">
+<h2 class="stage-title-en">ACCESS REQUEST RECEIVED</h2>
+<p class="stage-title-cn">访问需求已接收</p>
+</div>
+<div class="stage-title-pair" data-stage="auth-success-3">
+<h2 class="stage-title-en">PERMISSION MATRICES READING</h2>
+<p class="stage-title-cn">权限矩阵读取中</p>
+</div>
+<div class="stage-title-pair" data-stage="auth-success-4">
+<h2 class="stage-title-en">AUTHORIZATION COMPLETE</h2>
+<p class="stage-title-cn">权限已确认</p>
+</div>
+</div>
+<!-- Astrolabe Stage (hidden in standby) -->
+<div aria-hidden="true" class="astrolabe-stage" id="astrolabe-stage">
+<svg aria-hidden="true" class="astrolabe-svg" id="astrolabe-svg" viewbox="0 0 500 500"></svg>
+</div>
+<!-- Coaxial 360° Precision Circular Ruler Stage (Reference Layer) -->
+<div class="emblem-ruler-stage" data-layer="emblem-ruler-s1" data-layer-name="圆形刻度尺标" id="emblem-ruler-s1">
+<svg aria-hidden="true" class="emblem-ruler-svg" preserveaspectratio="xMidYMid meet" viewbox="0 0 480 360">
+<!-- Concentric Engineering Rings (r = 122 / 112 / 102) -->
+<circle cx="240" cy="180" fill="none" pathLength="1" r="122" stroke="rgba(242, 243, 245, 0.36)" stroke-width="1"></circle>
+<circle cx="240" cy="180" fill="none" pathLength="1" r="112" stroke="rgba(242, 243, 245, 0.18)" stroke-width="0.8"></circle>
+<circle cx="240" cy="180" fill="none" pathLength="1" r="102" stroke="rgba(242, 243, 245, 0.24)" stroke-width="0.9"></circle>
+<!-- Dashed Crosshair & Diagonal Reference Axes Broken Around Center Polar Core (r=54..122) -->
+<g fill="none" stroke="rgba(242, 243, 245, 0.28)" stroke-dasharray="3 3" stroke-width="0.9">
+<line x1="118" x2="186" y1="180" y2="180"></line>
+<line x1="294" x2="362" y1="180" y2="180"></line>
+<line x1="240" x2="240" y1="58" y2="126"></line>
+<line x1="240" x2="240" y1="234" y2="302"></line>
+<line x1="153.73" x2="201.82" y1="266.27" y2="218.18"></line>
+<line x1="278.18" x2="326.27" y1="141.82" y2="93.73"></line>
+<line x1="153.73" x2="201.82" y1="93.73" y2="141.82"></line>
+<line x1="278.18" x2="326.27" y1="218.18" y2="266.27"></line>
+</g>
+<!-- Coaxial Center Polar Dial Core (120° 3-Node Symmetry) -->
+<circle cx="240" cy="180" fill="none" pathLength="1" r="54" stroke="rgba(242, 243, 245, 0.24)" stroke-width="0.9"></circle>
+<circle cx="240" cy="180" fill="none" id="ruler-s1-inner-dash" pathLength="1" r="38" stroke="rgba(242, 243, 245, 0.18)" stroke-dasharray="2.5 3.5" stroke-width="0.9"></circle>
+<path d="M 276.25 151.68 A 46.0 46.0 0 0 0 246.40 134.45" fill="none" id="ruler-s1-orange-arc" pathLength="1" stroke="rgba(233, 84, 32, 0.82)" stroke-width="1.5"></path>
+<path d="M 197.35 162.77 A 46.0 46.0 0 0 0 197.35 197.23" fill="none" pathLength="1" stroke="rgba(242, 243, 245, 0.42)" stroke-width="1.5"></path>
+<path d="M 246.40 225.55 A 46.0 46.0 0 0 0 276.25 208.32" fill="none" pathLength="1" stroke="rgba(242, 243, 245, 0.42)" stroke-width="1.5"></path>
+<circle cx="240" cy="180" fill="none" r="10" stroke="rgba(242, 243, 245, 0.34)" stroke-width="0.9"></circle>
+<path d="M 225 180 H 234 M 246 180 H 255 M 240 165 V 174 M 240 186 V 195" fill="none" stroke="rgba(242, 243, 245, 0.28)" stroke-width="0.8"></path>
+<g id="ruler-s1-needle">
+<line stroke="rgba(233, 84, 32, 0.82)" stroke-width="1.1" x1="245.00" x2="267.00" y1="171.34" y2="133.23"></line>
+</g>
+<circle cx="240" cy="180" fill="#E95420" id="ruler-s1-center-dot" r="2.4"></circle>
+<text class="ruler-core-label" text-anchor="middle" x="240" y="206">TPM 2.0</text>
+<!-- 144 Precision Radial Ticks (2.5° short +4.5px / 15° medium +9px / 45° long +16px) -->
+<path d="M361.88 174.68L366.38 174.48M361.54 169.37L366.02 168.97M360.96 164.08L365.42 163.49M360.15 158.81L364.58 158.03M359.11 153.59L363.50 152.62M356.35 143.31L360.65 141.96M354.64 138.27L358.87 136.73M352.71 133.31L356.87 131.59M350.57 128.44L354.65 126.54M348.22 123.67L352.21 121.59M342.89 114.45L346.69 112.03M339.94 110.02L343.62 107.44M336.79 105.73L340.36 102.99M333.46 101.58L336.90 98.69M329.95 97.58L333.27 94.54M322.42 90.05L325.46 86.73M318.42 86.54L321.31 83.10M314.27 83.21L317.01 79.64M309.98 80.06L312.56 76.38M305.55 77.11L307.97 73.31M296.33 71.78L298.41 67.79M291.56 69.43L293.46 65.35M286.69 67.29L288.41 63.13M281.73 65.36L283.27 61.13M276.69 63.65L278.04 59.35M266.41 60.89L267.38 56.50M261.19 59.85L261.97 55.42M255.92 59.04L256.51 54.58M250.63 58.46L251.03 53.98M245.32 58.12L245.52 53.62M234.68 58.12L234.48 53.62M229.37 58.46L228.97 53.98M224.08 59.04L223.49 54.58M218.81 59.85L218.03 55.42M213.59 60.89L212.62 56.50M203.31 63.65L201.96 59.35M198.27 65.36L196.73 61.13M193.31 67.29L191.59 63.13M188.44 69.43L186.54 65.35M183.67 71.78L181.59 67.79M174.45 77.11L172.03 73.31M170.02 80.06L167.44 76.38M165.73 83.21L162.99 79.64M161.58 86.54L158.69 83.10M157.58 90.05L154.54 86.73M150.05 97.58L146.73 94.54M146.54 101.58L143.10 98.69M143.21 105.73L139.64 102.99M140.06 110.02L136.38 107.44M137.11 114.45L133.31 112.03M131.78 123.67L127.79 121.59M129.43 128.44L125.35 126.54M127.29 133.31L123.13 131.59M125.36 138.27L121.13 136.73M123.65 143.31L119.35 141.96M120.89 153.59L116.50 152.62M119.85 158.81L115.42 158.03M119.04 164.08L114.58 163.49M118.46 169.37L113.98 168.97M118.12 174.68L113.62 174.48M118.12 185.32L113.62 185.52M118.46 190.63L113.98 191.03M119.04 195.92L114.58 196.51M119.85 201.19L115.42 201.97M120.89 206.41L116.50 207.38M123.65 216.69L119.35 218.04M125.36 221.73L121.13 223.27M127.29 226.69L123.13 228.41M129.43 231.56L125.35 233.46M131.78 236.33L127.79 238.41M137.11 245.55L133.31 247.97M140.06 249.98L136.38 252.56M143.21 254.27L139.64 257.01M146.54 258.42L143.10 261.31M150.05 262.42L146.73 265.46M157.58 269.95L154.54 273.27M161.58 273.46L158.69 276.90M165.73 276.79L162.99 280.36M170.02 279.94L167.44 283.62M174.45 282.89L172.03 286.69M183.67 288.22L181.59 292.21M188.44 290.57L186.54 294.65M193.31 292.71L191.59 296.87M198.27 294.64L196.73 298.87M203.31 296.35L201.96 300.65M213.59 299.11L212.62 303.50M218.81 300.15L218.03 304.58M224.08 300.96L223.49 305.42M229.37 301.54L228.97 306.02M234.68 301.88L234.48 306.38M245.32 301.88L245.52 306.38M250.63 301.54L251.03 306.02M255.92 300.96L256.51 305.42M261.19 300.15L261.97 304.58M266.41 299.11L267.38 303.50M276.69 296.35L278.04 300.65M281.73 294.64L283.27 298.87M286.69 292.71L288.41 296.87M291.56 290.57L293.46 294.65M296.33 288.22L298.41 292.21M305.55 282.89L307.97 286.69M309.98 279.94L312.56 283.62M314.27 276.79L317.01 280.36M318.42 273.46L321.31 276.90M322.42 269.95L325.46 273.27M329.95 262.42L333.27 265.46M333.46 258.42L336.90 261.31M336.79 254.27L340.36 257.01M339.94 249.98L343.62 252.56M342.89 245.55L346.69 247.97M348.22 236.33L352.21 238.41M350.57 231.56L354.65 233.46M352.71 226.69L356.87 228.41M354.64 221.73L358.87 223.27M356.35 216.69L360.65 218.04M359.11 206.41L363.50 207.38M360.15 201.19L364.58 201.97M360.96 195.92L365.42 196.51M361.54 190.63L366.02 191.03M361.88 185.32L366.38 185.52" fill="none" stroke="rgba(242, 243, 245, 0.26)" stroke-width="0.75"></path>
+<path d="M357.84 148.42L366.54 146.09M345.66 119.00L353.45 114.50M301.00 74.34L305.50 66.55M271.58 62.16L273.91 53.46M208.42 62.16L206.09 53.46M179.00 74.34L174.50 66.55M134.34 119.00L126.55 114.50M122.16 148.42L113.46 146.09M122.16 211.58L113.46 213.91M134.34 241.00L126.55 245.50M179.00 285.66L174.50 293.45M208.42 297.84L206.09 306.54M271.58 297.84L273.91 306.54M301.00 285.66L305.50 293.45M345.66 241.00L353.45 245.50M357.84 211.58L366.54 213.91" fill="none" stroke="rgba(242, 243, 245, 0.42)" stroke-width="0.9"></path>
+<path d="M362.00 180.00L378.00 180.00M326.27 93.73L337.58 82.42M240.00 58.00L240.00 42.00M153.73 93.73L142.42 82.42M118.00 180.00L102.00 180.00M153.73 266.27L142.42 277.58M240.00 302.00L240.00 318.00M326.27 266.27L337.58 277.58" fill="none" stroke="rgba(242, 243, 245, 0.56)" stroke-width="1"></path>
+<!-- Left Inner Angular Dimension Arc (138° to 222°) with Dual Arrowheads -->
+<path d="M167.85 120.53 A93.5 93.5 0 0 0 167.85 239.47" fill="none" stroke="rgba(242, 243, 245, 0.44)" stroke-width="0.9"></path>
+<polygon fill="rgba(242, 243, 245, 0.58)" points="170.52,117.44 164.87,120.42 168.14,123.37"></polygon>
+<polygon fill="rgba(242, 243, 245, 0.58)" points="170.52,242.56 164.87,239.58 168.14,236.63"></polygon>
+<!-- Top-Right ~60° Engineering Leader Callout -->
+<polyline fill="none" points="301.00,74.34 318.00,36.24 334.00,36.24" stroke="rgba(242, 243, 245, 0.48)" stroke-width="0.9"></polyline>
+<g class="ruler-callout-text">
+<text data-bind="uefiStatus" text-anchor="start" x="338" y="34">UEFI Secure Boot</text>
+<text data-bind="tpmStatus" text-anchor="start" x="338" y="47">TPM 2.0 · PCR sealed</text>
+</g>
+<!-- 8 Cardinal & Diagonal Degree Labels -->
+<g class="ruler-degree-labels">
+<text text-anchor="start" x="388" y="183.5">0°</text>
+<text text-anchor="start" x="346.07" y="75.93">45°</text>
+<text text-anchor="middle" x="240" y="32">90°</text>
+<text text-anchor="end" x="133.93" y="75.93">135°</text>
+<text text-anchor="end" x="92" y="183.5">180°</text>
+<text text-anchor="end" x="133.93" y="291.07">225°</text>
+<text text-anchor="middle" x="240" y="337">270°</text>
+<text text-anchor="start" x="346.07" y="291.07">315°</text>
+</g>
+</svg>
+</div><div class="emblem-ruler-stage" data-layer="emblem-ruler-s2" data-layer-name="圆形刻度尺标" id="emblem-ruler-s2">
+<svg aria-hidden="true" class="emblem-ruler-svg" preserveaspectratio="xMidYMid meet" viewbox="0 0 500 500">
+<!-- Outer Calibration Guide Ring & Active 0°-80° (~22%) Orange Sweep (r=192) -->
+<circle cx="250" cy="250" fill="none" pathLength="1" r="192" stroke="rgba(242, 243, 245, 0.24)" stroke-width="1.2"></circle>
+<path d="M 250.00 58.00 A 192 192 0 0 1 439.08 216.66" fill="none" id="ruler-s2-orange-sweep" pathLength="1" stroke="#E95420" stroke-linecap="butt" stroke-opacity="1" stroke-width="2.6"></path>
+<line stroke="#E95420" stroke-width="1.8" x1="250" x2="250" y1="52" y2="64"></line>
+<circle cx="439.08" cy="216.66" fill="#E95420" r="3.6"></circle>
+<!-- Concentric Engineering Rings (r = 166 / 152 / 128) -->
+<circle cx="250" cy="250" fill="none" pathLength="1" r="166" stroke="rgba(242, 243, 245, 0.44)" stroke-width="1.2"></circle>
+<circle cx="250" cy="250" fill="none" pathLength="1" r="152" stroke="rgba(242, 243, 245, 0.24)" stroke-width="1"></circle>
+<circle cx="250" cy="250" fill="none" pathLength="1" r="128" stroke="rgba(242, 243, 245, 0.30)" stroke-dasharray="3 5" stroke-width="1.1"></circle>
+<!-- 120° Polar Core Arcs Encircling Core Emblem (r=138) -->
+<path d="M 264.42 112.76 A 138 138 0 0 1 361.64 168.89" fill="none" pathLength="1" stroke="#E95420" stroke-opacity="0.88" stroke-width="2"></path>
+<path d="M 361.64 331.11 A 138 138 0 0 1 264.42 387.24" fill="none" pathLength="1" stroke="rgba(242, 243, 245, 0.36)" stroke-width="1.5"></path>
+<path d="M 123.93 306.13 A 138 138 0 0 1 123.93 193.87" fill="none" pathLength="1" stroke="rgba(242, 243, 245, 0.36)" stroke-width="1.5"></path>
+<!-- Broken Cardinal & Diagonal Axes (r = 122..166, clear of core-emblem) -->
+<g fill="none" stroke="rgba(242, 243, 245, 0.32)" stroke-dasharray="3 3" stroke-width="1.1">
+<line x1="250.00" x2="250.00" y1="128.00" y2="84.00"></line>
+<line x1="336.27" x2="367.38" y1="163.73" y2="132.62"></line>
+<line x1="372.00" x2="416.00" y1="250.00" y2="250.00"></line>
+<line x1="336.27" x2="367.38" y1="336.27" y2="367.38"></line>
+<line x1="250.00" x2="250.00" y1="372.00" y2="416.00"></line>
+<line x1="163.73" x2="132.62" y1="336.27" y2="367.38"></line>
+<line x1="128.00" x2="84.00" y1="250.00" y2="250.00"></line>
+<line x1="163.73" x2="132.62" y1="163.73" y2="132.62"></line>
+</g>
+<!-- Inner Aperture Crosshairs (nested inside core-emblem hollow center) -->
+<circle cx="250" cy="250" fill="none" r="34" stroke="rgba(242, 243, 245, 0.24)" stroke-width="1"></circle>
+<circle cx="250" cy="250" fill="none" r="10" stroke="rgba(242, 243, 245, 0.40)" stroke-width="1"></circle>
+<path d="M 235 250 H 244 M 256 250 H 265 M 250 235 V 244 M 250 256 V 265" fill="none" stroke="rgba(242, 243, 245, 0.34)" stroke-width="1"></path>
+<circle cx="250" cy="250" fill="#E95420" r="2.6"></circle>
+<!-- 144 Precision Radial Ticks (2.5° minor / 15° medium / 45° major) -->
+<path d="M257.24 84.16L257.46 79.16M264.47 84.63L264.90 79.65M271.67 85.42L272.32 80.46M278.83 86.52L279.69 81.60M285.93 87.93L287.01 83.05M299.92 91.68L301.42 86.91M306.78 94.01L308.49 89.31M313.53 96.64L315.44 92.02M320.15 99.55L322.27 95.02M326.65 102.76L328.96 98.32M339.19 110.00L341.88 105.78M345.21 114.02L348.08 109.93M351.05 118.30L354.10 114.34M356.70 122.84L359.92 119.01M362.15 127.61L365.53 123.93M372.39 137.85L376.07 134.47M377.16 143.30L380.99 140.08M381.70 148.95L385.66 145.90M385.98 154.79L390.07 151.92M390.00 160.81L394.22 158.12M397.24 173.35L401.68 171.04M400.45 179.85L404.98 177.73M403.36 186.47L407.98 184.56M405.99 193.22L410.69 191.51M408.32 200.08L413.09 198.58M412.07 214.07L416.95 212.99M413.48 221.17L418.40 220.31M414.58 228.33L419.54 227.68M415.37 235.53L420.35 235.10M415.84 242.76L420.84 242.54M415.84 257.24L420.84 257.46M415.37 264.47L420.35 264.90M414.58 271.67L419.54 272.32M413.48 278.83L418.40 279.69M412.07 285.93L416.95 287.01M408.32 299.92L413.09 301.42M405.99 306.78L410.69 308.49M403.36 313.53L407.98 315.44M400.45 320.15L404.98 322.27M397.24 326.65L401.68 328.96M390.00 339.19L394.22 341.88M385.98 345.21L390.07 348.08M381.70 351.05L385.66 354.10M377.16 356.70L380.99 359.92M372.39 362.15L376.07 365.53M362.15 372.39L365.53 376.07M356.70 377.16L359.92 380.99M351.05 381.70L354.10 385.66M345.21 385.98L348.08 390.07M339.19 390.00L341.88 394.22M326.65 397.24L328.96 401.68M320.15 400.45L322.27 404.98M313.53 403.36L315.44 407.98M306.78 405.99L308.49 410.69M299.92 408.32L301.42 413.09M285.93 412.07L287.01 416.95M278.83 413.48L279.69 418.40M271.67 414.58L272.32 419.54M264.47 415.37L264.90 420.35M257.24 415.84L257.46 420.84M242.76 415.84L242.54 420.84M235.53 415.37L235.10 420.35M228.33 414.58L227.68 419.54M221.17 413.48L220.31 418.40M214.07 412.07L212.99 416.95M200.08 408.32L198.58 413.09M193.22 405.99L191.51 410.69M186.47 403.36L184.56 407.98M179.85 400.45L177.73 404.98M173.35 397.24L171.04 401.68M160.81 390.00L158.12 394.22M154.79 385.98L151.92 390.07M148.95 381.70L145.90 385.66M143.30 377.16L140.08 380.99M137.85 372.39L134.47 376.07M127.61 362.15L123.93 365.53M122.84 356.70L119.01 359.92M118.30 351.05L114.34 354.10M114.02 345.21L109.93 348.08M110.00 339.19L105.78 341.88M102.76 326.65L98.32 328.96M99.55 320.15L95.02 322.27M96.64 313.53L92.02 315.44M94.01 306.78L89.31 308.49M91.68 299.92L86.91 301.42M87.93 285.93L83.05 287.01M86.52 278.83L81.60 279.69M85.42 271.67L80.46 272.32M84.63 264.47L79.65 264.90M84.16 257.24L79.16 257.46M84.16 242.76L79.16 242.54M84.63 235.53L79.65 235.10M85.42 228.33L80.46 227.68M86.52 221.17L81.60 220.31M87.93 214.07L83.05 212.99M91.68 200.08L86.91 198.58M94.01 193.22L89.31 191.51M96.64 186.47L92.02 184.56M99.55 179.85L95.02 177.73M102.76 173.35L98.32 171.04M110.00 160.81L105.78 158.12M114.02 154.79L109.93 151.92M118.30 148.95L114.34 145.90M122.84 143.30L119.01 140.08M127.61 137.85L123.93 134.47M137.85 127.61L134.47 123.93M143.30 122.84L140.08 119.01M148.95 118.30L145.90 114.34M154.79 114.02L151.92 109.93M160.81 110.00L158.12 105.78M173.35 102.76L171.04 98.32M179.85 99.55L177.73 95.02M186.47 96.64L184.56 92.02M193.22 94.01L191.51 89.31M200.08 91.68L198.58 86.91M214.07 87.93L212.99 83.05M221.17 86.52L220.31 81.60M228.33 85.42L227.68 80.46M235.53 84.63L235.10 79.65M242.76 84.16L242.54 79.16" fill="none" stroke="rgba(242, 243, 245, 0.34)" stroke-width="0.95"></path>
+<path d="M292.96 89.66L295.55 80.00M333.00 106.24L338.00 97.58M393.76 167.00L402.42 162.00M410.34 207.04L420.00 204.45M410.34 292.96L420.00 295.55M393.76 333.00L402.42 338.00M333.00 393.76L338.00 402.42M292.96 410.34L295.55 420.00M207.04 410.34L204.45 420.00M167.00 393.76L162.00 402.42M106.24 333.00L97.58 338.00M89.66 292.96L80.00 295.55M89.66 207.04L80.00 204.45M106.24 167.00L97.58 162.00M167.00 106.24L162.00 97.58M207.04 89.66L204.45 80.00" fill="none" stroke="rgba(242, 243, 245, 0.54)" stroke-width="1.2"></path>
+<path d="M250.00 84.00L250.00 66.00M367.38 132.62L380.11 119.89M416.00 250.00L434.00 250.00M367.38 367.38L380.11 380.11M250.00 416.00L250.00 434.00M132.62 367.38L119.89 380.11M84.00 250.00L66.00 250.00M132.62 132.62L119.89 119.89" fill="none" stroke="rgba(242, 243, 245, 0.72)" stroke-width="1.4"></path>
+<!-- 4 Cardinal Degree Numerals (18px in 500x500 -> ~9.8px rendered on 272px stage) -->
+<g class="ruler-degree-labels">
+<text text-anchor="middle" x="250" y="38">000°</text>
+<text text-anchor="start" x="444" y="256">090°</text>
+<text text-anchor="middle" x="250" y="472">180°</text>
+<text text-anchor="end" x="56" y="256">270°</text>
+</g>
+</svg>
+</div>
+<!-- Coaxial Ubuntu Circle of Friends Industrial Blueprint Emblem -->
+<div class="core-emblem-stage" data-layer="core-emblem" data-layer-name="Ubuntu 核心徽标" id="core-emblem-stage">
+<svg aria-label="Ubuntu Circle of Friends Blueprint Logo" class="ubuntu-logo-svg" id="ubuntu-logo-svg" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<!-- 3 Closed Wide-Arc Blueprint Sectors (r_in=44, r_out=68, symmetric circular node notches) -->
+<g fill="rgba(255, 255, 255, 0.035)" stroke="rgba(242, 243, 245, 0.24)" stroke-linejoin="round" stroke-width="1.6">
+<path d="M 143.883 96.800 L 167.925 96.800 A 68.0 68.0 0 0 0 148.819 52.664 A 20.5 20.5 0 0 1 116.585 34.053 A 68.0 68.0 0 0 0 68.809 39.576 L 80.830 60.396 A 44.0 44.0 0 0 1 143.883 96.800 Z"></path>
+<path d="M 75.287 63.596 L 63.266 42.776 A 68.0 68.0 0 0 0 34.596 81.389 A 20.5 20.5 0 0 1 34.596 118.611 A 68.0 68.0 0 0 0 63.266 157.224 L 75.287 136.404 A 44.0 44.0 0 0 1 75.287 63.596 Z"></path>
+<path d="M 80.830 139.604 L 68.809 160.424 A 68.0 68.0 0 0 0 116.585 165.947 A 20.5 20.5 0 0 1 148.819 147.336 A 68.0 68.0 0 0 0 167.925 103.200 L 143.883 103.200 A 44.0 44.0 0 0 1 80.830 139.604 Z"></path>
+</g>
+<!-- 3 Friend Nodes (180°, 60°, 300° at d=74, r=15.5) — Topmost Accent Node Only -->
+<g fill="rgba(22, 22, 26, 0.72)" stroke="rgba(242, 243, 245, 0.28)" stroke-width="1.6">
+<circle cx="26.000" cy="100.000" r="15.5"></circle>
+<circle cx="137.000" cy="164.086" r="15.5"></circle>
+</g>
+<g>
+<circle cx="137.000" cy="35.914" fill="rgba(22, 22, 26, 0.72)" r="15.5" stroke="rgba(233, 84, 32, 0.85)" stroke-width="1.8"></circle>
+<circle cx="137.000" cy="35.914" fill="none" r="9" stroke="rgba(233, 84, 32, 0.34)" stroke-width="0.9"></circle>
+<circle cx="137.000" cy="35.914" fill="#E95420" r="2.8"></circle>
+</g>
+</svg>
+</div>
+<!-- Central Auth Gate ("需要访问许可" Area Split into 5 Independent [data-layer] Blocks) -->
+<!-- 1. Left-Aligned Title Block -->
+<div class="auth-header-block" data-layer="auth-header" data-layer-name="访问许可-标题区" id="auth-header-block">
+<h1 class="auth-title-en" id="gate-subtitle">ACCESS PERMISSION REQUIRED</h1>
+<p class="auth-title-cn" id="gate-heading">需要访问许可</p>
+</div>
+<!-- 2. Full-Width Orange Accent Rule -->
+<div aria-hidden="true" class="auth-orange-bar" data-layer="auth-orange-bar" data-layer-name="访问许可-橙色分割条" id="auth-orange-bar"></div>
+<!-- 3A. Operator Identity Card -->
+<div class="auth-operator" data-layer="auth-operator" data-layer-name="访问许可-操作员身份卡" id="auth-operator">
+<div class="operator-card">
+<svg aria-hidden="true" class="operator-badge-svg" height="30" viewbox="0 0 34 34" width="30">
+<!-- 4 Corner L-Brackets -->
+<path d="M1 7V1H7 M27 1H33V7 M1 27V33H7 M27 33H33V27" fill="none" stroke="rgba(242, 243, 245, 0.58)" stroke-width="1.1"></path>
+<!-- High-Precision Biometric Fingerprint Ridges -->
+<g fill="none" stroke="rgba(242, 243, 245, 0.78)" stroke-linecap="round" stroke-width="1">
+<path d="M 8.6 15.8 C 8.6 10.4 12.3 7.2 17 7.2 C 21.7 7.2 25.4 10.4 25.4 15.8"></path>
+<path d="M 8.7 19.2 C 8.7 22.6 9.8 25.0 11.4 26.7"></path>
+<path d="M 25.3 19.0 C 25.3 22.2 24.3 24.7 22.6 26.6"></path>
+<path d="M 10.9 18.2 C 10.8 12.2 13.5 9.5 17 9.5 C 20.5 9.5 23.2 12.2 23.1 17.8 C 23.0 21.4 22.0 24.3 20.1 26.8"></path>
+<path d="M 11.2 21.0 C 11.4 23.5 12.5 25.5 14.0 27.0"></path>
+<path d="M 13.1 17.4 C 13.1 13.7 14.7 11.8 17 11.8 C 19.3 11.8 20.9 13.8 20.9 17.6 C 20.9 20.7 19.8 23.7 17.7 26.9"></path>
+<path d="M 15.2 17.2 C 15.2 15.1 16.0 14.1 17 14.1 C 18.0 14.1 18.8 15.1 18.8 17.4 C 18.8 20.2 17.7 23.1 15.8 26.3"></path>
+<path d="M 17 16.2 V 19.2 C 17 21.1 16.2 22.9 14.6 25.0"></path>
+</g>
+<!-- Subtle Biometric Scan Accent Line & Center Node -->
+<line id="operator-fp-scanline" opacity="0.88" stroke="#E95420" stroke-width="0.95" x1="5.5" x2="28.5" y1="17" y2="17"></line>
+<circle cx="17" cy="17" fill="#E95420" r="1.15"></circle>
+</svg>
+<div class="operator-card-info">
+<div class="operator-card-name" data-bind="userName" id="operator-pill-name">User</div>
+</div>
+<div class="operator-card-status">[ Locked ]</div>
+</div>
+</div>
+<!-- 3B. Password Box + Side-by-Side AUTHENTICATE Button -->
+<form autocomplete="off" class="auth-password-row" data-layer="auth-password-row" data-layer-name="访问许可-密码与认证行" id="auth-form" novalidate="">
+<div class="input-row" id="input-shake-wrap">
+<div class="password-box">
+<label class="visually-hidden" for="password-input">Operator Password</label>
+<input aria-label="Operator Password" class="password-hidden-input" id="password-input" type="password" value=""/>
+<div aria-hidden="true" class="password-display">
+<span class="password-label">Password:</span>
+<span class="password-bracket">[</span>
+<span class="password-dots" id="pwd-dots"></span>
+<span aria-hidden="true" class="password-caret" id="pwd-caret"></span>
+<span class="password-bracket">]</span>
+</div>
+<svg aria-hidden="true" class="password-lock-svg" height="16" viewbox="0 0 16 16" width="16">
+<path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="rgba(242, 243, 245, 0.58)" stroke-width="1.35"></path>
+<rect fill="rgba(242, 243, 245, 0.55)" height="7" rx="1.2" width="10" x="3" y="7"></rect>
+<circle cx="8" cy="10.5" fill="#0d0d10" r="1.05"></circle>
+</svg>
+<span class="caps-warning" hidden="" id="caps-warning">CAPS</span></div>
+<button class="grant-btn" id="grant-btn" type="button">AUTHENTICATE</button>
+</div>
+</form>
+<!-- 4. Bottom 2-Line Session Metadata -->
+<div class="auth-session-meta" data-layer="auth-session-meta" data-layer-name="访问许可-会话信息区" id="auth-session-meta">
+<div data-bind="displayServerLine">Display: Wayland compositor</div>
+<div data-bind="desktopEnvLine">Desktop: GNOME 48</div>
+</div>
+<!-- Stage 3B-5 Bilingual Editorial Welcome Screen (hidden in standby) -->
+<section aria-hidden="true" aria-label="Welcome Editorial" class="welcome-editorial" id="welcome-editorial">
+<div class="welcome-content">
+<h1 class="welcome-title-en">WELCOME BACK, OPERATOR</h1>
+<p class="welcome-title-cn">欢迎回来</p>
+<div class="welcome-operator-name" data-bind="userName" id="welcome-operator-name">User</div>
+<div class="welcome-subtitle-en">TERMINAL ENVIRONMENT READY</div>
+<div class="welcome-subtitle-cn">终端环境已就绪</div>
+<div class="welcome-system-info" data-bind="welcomeSystemSub" id="welcome-system-sub">UBUNTU 26.04 LTS // WAYLAND DESKTOP</div>
+<div class="we-specs-row" id="welcome-specs-row"></div>
+</div>
+</section>
+<!-- Bottom-Left Voice EQ + Step Counter -->
+<footer class="footer-left" data-layer="footer-left" data-layer-name="左下声纹与步骤">
+<div class="footer-left-top">
+<div aria-hidden="true" class="eq-bars" id="eq-bars">
+<span class="eq-bar"></span>
+<span class="eq-bar"></span>
+<span class="eq-bar"></span>
+<span class="eq-bar"></span>
+<span class="eq-bar"></span>
+<span class="eq-bar"></span>
+<span class="eq-bar"></span>
+<span class="eq-bar"></span>
+</div>
+<span class="step-counter-label" id="step-counter-label">[ 01 / 06 ] Authorization</span>
+</div>
+<div aria-hidden="true" class="footer-part2-archive" id="footer-part2-archive">
+<div class="archive-meta" id="archive-file-meta">FILE NUMBER: —</div>
+<div class="archive-meta">CONFIDENTIALITY: INTERNAL</div>
+<div class="archive-bars">
+<span class="archive-solid-bar"></span>
+<span class="archive-stripe-bar"></span>
+</div>
+<svg aria-hidden="true" class="archive-barcode-svg" id="archive-barcode-svg" viewbox="0 0 220 26"></svg>
+</div>
+</footer>
+<!-- Bottom-Center Sub-prompt & Standby Progress Track -->
+<div class="footer-center" data-layer="footer-center" data-layer-name="底中待机进度" id="footer-center">
+<div class="footer-center-prompt" id="footer-center-prompt">Awaiting credentials...</div>
+<div class="footer-center-track">
+<div class="footer-center-fill" id="footer-center-fill"></div>
+</div>
+</div>
+<!-- Bottom-Right Part 1 Host + Controls -->
+<footer class="footer-right" data-layer="footer-right" data-layer-name="右下系统信息与控制">
+<div class="footer-part1-right" id="footer-part1-right">
+<div class="footer-host-meta">
+<div class="footer-powered-by" data-bind="audioStack">PipeWire · ALSA</div>
+</div>
+<div class="stage2-controls">
+<button aria-pressed="false" class="ctrl-btn" id="mute-btn" title="Toggle Audio" type="button">Audio on</button>
+<button aria-expanded="false" aria-haspopup="dialog" class="ctrl-btn ctrl-btn-power" id="power-btn" title="Power Options" type="button">Power</button>
+</div>
+</div>
+<div aria-hidden="true" class="footer-part2-progress" id="footer-part2-progress">
+<div class="caution-stripes"></div>
+<div class="caution-caption">CAUTION · AUTHORIZED PERSONNEL ONLY</div>
+<div class="loading-readout-row">
+<span class="loading-label">LOADING</span>
+<span class="loading-value"><span id="loading-pct-num">000</span><span class="loading-pct-sym">%</span></span>
+</div>
+<div class="loading-rail">
+<div class="loading-rail-fill" id="loading-rail-fill"></div>
+<div class="loading-rail-carrier" id="loading-rail-carrier">
+<div class="loading-rail-cursor"></div>
+</div>
+</div>
+<div class="footer-powered-by">POWERED BY UBUNTU</div>
+<pattern height="12" id="footer-progress-caution-pat" patterntransform="rotate(-45)" patternunits="userSpaceOnUse" width="12">
+<rect fill="rgba(233, 84, 32, 0.72)" height="12" width="5.5"></rect>
+</pattern></div>
+</footer>
+<!-- Power Confirmation Modal (hidden in standby) -->
+<div aria-labelledby="power-modal-title" aria-modal="true" class="power-modal" hidden="" id="power-modal" role="dialog">
+<div class="power-modal-card">
+<div class="power-modal-header">
+<span id="power-modal-title">SYSTEM POWER CONTROL</span>
+<button aria-label="Close" class="power-close-btn" id="power-close-btn" type="button">✕</button>
+</div>
+<p class="power-modal-desc" id="power-modal-desc">Select an ACPI power action for this terminal.</p>
+<div class="power-action-row" id="power-action-row">
+<button class="power-choice-btn" data-action="reboot" id="power-reboot-btn" type="button">REBOOT SYSTEM</button>
+<button class="power-choice-btn power-choice-danger" data-action="shutdown" id="power-shutdown-btn" type="button">POWER OFF</button>
+</div>
+<div class="power-confirm-row" hidden="" id="power-confirm-row">
+<div class="power-confirm-msg" id="power-confirm-msg">CONFIRM SYSTEM REBOOT?</div>
+<div class="power-confirm-btns">
+<button class="ctrl-btn" id="power-cancel-confirm-btn" type="button">CANCEL</button>
+<button class="grant-btn" id="power-exec-btn" type="button">CONFIRM</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Stage 3A Warning Border Pulse (hidden in standby) -->
+<div aria-hidden="true" class="error-frame-pulse" id="error-frame-pulse"></div>
+<section aria-label="Identity Verification Band" class="identity-band" data-layer="identity-band" data-layer-name="中央光学身份核验带" id="identity-band">
+<div aria-hidden="true" class="vfx-sheen-clip"><div class="vfx-sheen-bar vfx-sheen-identity" id="vfx-sheen-identity"></div></div>
+<div aria-hidden="true" class="band-scanline-hi"></div>
+<span aria-hidden="true" class="band-tick band-tick-tr"></span>
+<span aria-hidden="true" class="band-tick band-tick-br"></span>
+<span aria-hidden="true" class="band-anchor-port"></span>
+<!-- Column 1: Architectural Biometric Fingerprint Emblem -->
+<div class="band-col-emblem">
+<svg aria-hidden="true" class="band-fingerprint-svg" height="82" viewbox="0 0 84 84" width="82">
+<!-- Outer Drafting Corner L-Brackets -->
+<path d="M 4 13 V 4 H 13 M 71 4 H 80 V 13 M 4 71 V 80 H 13 M 71 80 H 80 V 71" fill="none" stroke="rgba(242, 243, 245, 0.42)" stroke-width="1.1"></path>
+<!-- Calibrated Concentric Reticle Ring & Cardinal Ticks (r=33) -->
+<circle cx="42" cy="42" fill="none" r="33" stroke="rgba(242, 243, 245, 0.16)" stroke-width="0.9"></circle>
+<path d="M 42 5.5 V 9 M 42 75 V 78.5 M 5.5 42 H 9 M 75 42 H 78.5" fill="none" stroke="rgba(242, 243, 245, 0.36)" stroke-width="1"></path>
+<!-- Subtle #E95420 Scan-Lock Accent Arcs -->
+<path d="M 55.95 12.09 A 33 33 0 0 1 73.87 50.54" fill="none" stroke="#E95420" stroke-opacity="0.88" stroke-width="1.5"></path>
+<path d="M 28.05 71.91 A 33 33 0 0 1 10.13 33.46" fill="none" stroke="#E95420" stroke-opacity="0.88" stroke-width="1.5"></path>
+<path d="M 54.68 14.81 L 57.22 9.37 M 29.32 69.19 L 26.78 74.63" fill="none" stroke="#E95420" stroke-opacity="0.72" stroke-width="1.1"></path>
+<!-- Crisp Concentric Biometric Fingerprint Ridges -->
+<g fill="none" stroke-linecap="round">
+<path d="M 21.5 39.5 C 21.5 26.8 30.2 19.2 42 19.2 C 53.8 19.2 62.5 26.8 62.5 39.5" stroke="rgba(242, 243, 245, 0.62)" stroke-width="1.35"></path>
+<path d="M 21.5 45.2 C 21.7 52.0 23.8 57.5 27.6 61.6 M 62.5 45.2 C 62.3 52.0 60.2 57.5 56.4 61.6" stroke="rgba(242, 243, 245, 0.62)" stroke-width="1.35"></path>
+<path d="M 25.6 46.5 C 25.3 31.0 32.1 23.6 42 23.6 C 51.9 23.6 58.6 31.0 58.4 45.5 C 58.2 53.2 55.6 59.4 51.2 63.8" stroke="rgba(242, 243, 245, 0.78)" stroke-width="1.4"></path>
+<path d="M 26.2 52.0 C 27.1 57.2 29.3 61.2 32.8 64.2" stroke="rgba(242, 243, 245, 0.78)" stroke-width="1.4"></path>
+<path d="M 29.8 44.2 C 29.7 33.6 34.6 28.0 42 28.0 C 49.4 28.0 54.3 33.6 54.2 45.0 C 54.1 53.0 51.3 59.6 46.0 64.6" stroke="rgba(242, 243, 245, 0.88)" stroke-width="1.45"></path>
+<path d="M 30.2 49.8 C 30.9 55.8 33.3 60.6 37.6 64.4" stroke="rgba(242, 243, 245, 0.88)" stroke-width="1.45"></path>
+<path d="M 34.0 43.8 C 33.9 36.6 37.1 32.4 42 32.4 C 46.9 32.4 50.1 36.6 50.0 44.6 C 49.9 52.0 47.2 58.6 41.4 64.4" stroke="rgba(242, 243, 245, 0.92)" stroke-width="1.45"></path>
+<path d="M 34.4 49.4 C 34.9 54.6 36.6 58.8 39.0 62.0" stroke="rgba(242, 243, 245, 0.92)" stroke-width="1.45"></path>
+<path d="M 38.2 43.5 C 38.1 39.2 39.6 36.9 42 36.9 C 44.4 36.9 45.9 39.2 45.8 44.2 C 45.7 50.6 43.2 56.6 37.8 62.0" stroke="rgba(242, 243, 245, 0.95)" stroke-width="1.45"></path>
+<path d="M 42 41.2 V 46.8 C 42 51.6 40.0 56.0 36.2 59.8" stroke="#E95420" stroke-width="1.6"></path>
+</g>
+<circle cx="42" cy="41.2" fill="#E95420" r="1.4"></circle>
+</svg>
+<div class="band-user-label">Local user</div>
+</div>
+<!-- Column 2: Primary Bilingual Identity & Everyday Ubuntu Telemetry -->
+<div class="band-col-main">
+<div class="band-eyebrow">
+<span aria-hidden="true" class="band-eyebrow-sq"></span>
+<span>User authentication · passed</span>
+</div>
+<div class="band-title-row">
+<h1 class="band-title-en">IDENTITY VERIFIED</h1>
+<span aria-hidden="true" class="band-title-sep">/</span>
+<p class="band-title-cn">身份已确认</p>
+</div>
+<div class="band-telemetry-strip">
+<div class="band-telem-cell">
+<span class="band-telem-k">Home</span>
+<span class="band-telem-v" data-bind="home">/home/user</span>
+</div>
+<div class="band-telem-cell">
+<span class="band-telem-k">Host</span>
+<span class="band-telem-v" data-bind="host">ubuntu-26.04</span>
+</div>
+<div class="band-telem-cell">
+<span class="band-telem-k">Last login</span>
+<span class="band-telem-v" data-bind="lastLogin">12.16 09:14</span>
+</div>
+<div class="band-telem-cell">
+<span class="band-telem-k">Network</span>
+<span class="band-telem-v" data-bind="networkSummary">Wi-Fi · 5 GHz</span>
+</div>
+</div>
+<div class="band-waveform-row">
+<div class="band-scale-wrap">
+<svg aria-hidden="true" class="band-waveform-svg" preserveaspectratio="none" viewbox="0 0 540 22">
+<!-- Baseline & Graduated Timing Ticks -->
+<line stroke="rgba(242, 243, 245, 0.22)" stroke-width="1" x1="0" x2="540" y1="18" y2="18"></line>
+<path d="M18 18V20.5M36 18V20.5M54 18V20.5M72 18V20.5M90 18V21.5M108 18V20.5M126 18V20.5M144 18V20.5M162 18V20.5M198 18V20.5M216 18V20.5M234 18V20.5M252 18V20.5M270 18V21.5M288 18V20.5M306 18V20.5M324 18V20.5M342 18V20.5M378 18V20.5M396 18V20.5M414 18V20.5M432 18V20.5M450 18V21.5M468 18V20.5M486 18V20.5M504 18V20.5M522 18V20.5" fill="none" stroke="rgba(242, 243, 245, 0.26)" stroke-width="0.9"></path>
+<path d="M0.5 14V22 M180 14V22 M360 14V22 M539.5 14V22" fill="none" stroke="rgba(242, 243, 245, 0.42)" stroke-width="1"></path>
+<!-- Stepped Optical Waveform Trace (Password & Desktop Phases) -->
+<path d="M 1 15 H 22 V 12 H 40 V 16 H 62 V 10 H 82 V 14 H 106 V 8 H 124 V 13 H 148 V 11 H 168 V 14 H 180" fill="none" stroke="rgba(242, 243, 245, 0.48)" stroke-width="1.2"></path>
+<path d="M 360 13 H 382 V 15 H 406 V 10 H 426 V 14 H 452 V 11 H 478 V 16 H 504 V 12 H 526 V 14 H 540" fill="none" stroke="rgba(242, 243, 245, 0.36)" stroke-width="1.2"></path>
+<!-- Active Profile Lock Gate & #E95420 Resonance Trace (180..360) -->
+<rect fill="rgba(233, 84, 32, 0.08)" height="16" width="180" x="180" y="2"></rect>
+<line stroke="rgba(233, 84, 32, 0.48)" stroke-dasharray="2 2" stroke-width="0.9" x1="180" x2="180" y1="1.5" y2="19"></line>
+<line stroke="rgba(233, 84, 32, 0.48)" stroke-dasharray="2 2" stroke-width="0.9" x1="360" x2="360" y1="1.5" y2="19"></line>
+<path d="M 180 12 H 196 V 7 H 214 V 14 H 234 V 4 H 264 V 13 H 284 V 6 H 308 V 11 H 332 V 15 H 360" fill="none" stroke="#E95420" stroke-width="1.5"></path>
+<path d="M 188 1.5 H 180 V 20.5 H 188 M 352 1.5 H 360 V 20.5 H 352" fill="none" stroke="#E95420" stroke-width="1.3"></path>
+<circle cx="249" cy="4" fill="#E95420" r="2"></circle>
+</svg>
+<div aria-label="Authentication sequence" class="band-scale-steps">
+<span class="band-step is-done">
+<span aria-hidden="true" class="band-step-tick"></span>
+<span>Password</span>
+</span>
+<svg aria-hidden="true" class="band-step-arrow" height="8" viewbox="0 0 12 8" width="12">
+<path d="M1 4H10.5M7.5 1.2L10.5 4L7.5 6.8" fill="none" stroke="currentColor" stroke-linecap="square" stroke-width="1.1"></path>
+</svg>
+<span class="band-step is-active">
+<span aria-hidden="true" class="band-step-tick"></span>
+<span>Profile</span>
+</span>
+<svg aria-hidden="true" class="band-step-arrow" height="8" viewbox="0 0 12 8" width="12">
+<path d="M1 4H10.5M7.5 1.2L10.5 4L7.5 6.8" fill="none" stroke="currentColor" stroke-linecap="square" stroke-width="1.1"></path>
+</svg>
+<span class="band-step">
+<span aria-hidden="true" class="band-step-tick"></span>
+<span>Desktop</span>
+</span>
+</div>
+</div>
+<span class="band-wave-readout">104 ms</span>
+</div>
+</div>
+<!-- Column 3: Target Desktop Environment -->
+<div class="band-col-env">
+<div class="band-env-stack">
+<div class="band-env-item">
+<span class="band-env-k">Desktop</span>
+<span class="band-env-v" data-bind="desktopEnv">GNOME 48</span>
+</div>
+<div class="band-env-item">
+<span class="band-env-k">Display</span>
+<span class="band-env-v" data-bind="displayServer">Wayland</span>
+</div>
+<div class="band-env-item">
+<span class="band-env-k">Resolution</span>
+<span class="band-env-v" data-bind="resolution">1920 × 1080</span>
+</div>
+</div>
+<div class="band-env-status">
+<span aria-hidden="true" class="band-env-dot"></span>
+<span class="band-env-ready">Session ready</span>
+</div>
+</div>
+</section><div aria-hidden="true" class="avatar-link-bridge" data-layer="avatar-link-bridge" data-layer-name="身份头像联动桥" id="avatar-link-bridge">
+<svg class="avatar-link-svg" overflow="visible" viewbox="0 0 204 290">
+<!-- Secondary Translucent White Architectural Parallel Guide -->
+<path d="M 0 251 L 106 251 L 125 232 L 125 50 L 141 34 L 196 34" fill="none" stroke="rgba(242, 243, 245, 0.26)" stroke-dasharray="4 3" stroke-width="1"></path>
+<!-- Primary Dual-Tone Orthogonal + 45° Chamfered Leader Path -->
+<path d="M 0 246 L 104 246 L 120 230 L 120 48 L 138 30 L 201 30" fill="none" stroke="rgba(242, 243, 245, 0.45)" stroke-width="1.5"></path>
+<path d="M 0 246 L 46 246 M 104 246 L 120 230 L 120 48 L 138 30 L 201 30" fill="none" stroke="#E95420" stroke-width="1.5"></path>
+<!-- Endpoint Square Anchor Nodes (0, 246) and (201, 30) -->
+<rect fill="#E95420" height="5" width="5" x="-2.5" y="243.5"></rect>
+<rect fill="none" height="9" stroke="rgba(242, 243, 245, 0.48)" stroke-width="0.9" width="9" x="196.5" y="25.5"></rect>
+<rect fill="#E95420" height="5" width="5" x="198.5" y="27.5"></rect>
+<!-- Midpoint Register Tick & Unobstructed Micro-Label (y_stage: 261..379, clear above dossier at 400.2) -->
+<line stroke="rgba(233, 84, 32, 0.72)" stroke-width="1" x1="120" x2="128" y1="110" y2="110"></line>
+<text class="avatar-link-label" data-bind="operatorLink" text-anchor="middle" transform="rotate(-90 139 110)" x="139" y="110">OP-01 // LINK LOCKED</text>
+</svg>
+</div><div aria-hidden="true" class="lower-telemetry-rule" data-layer="lower-telemetry-rule" data-layer-name="下区遥测基线" id="lower-telemetry-rule">
+<div class="lower-rule-track">
+<span class="lower-rule-node"></span>
+<span class="lower-rule-accent"></span>
+<span class="lower-rule-line"></span>
+</div>
+<span class="lower-rule-readout">NEXT STAGE // 03 REQUEST -&gt; 04 PERMISSION MATRIX</span>
+<span class="lower-rule-end-node"></span>
+</div></main>
+<section aria-hidden="true" class="diagonal-astrolabe-stage" data-layer="diagonal-astrolabe-stage" data-layer-name="Diagonal Astrolabe Stage" id="diagonal-astrolabe-stage">
+<svg class="diagonal-astrolabe-svg" preserveaspectratio="xMidYMid meet" viewbox="0 0 1920 1080">
+<!-- Outer Precision Ring Group (r = 510px + ticks + cardinal pointers; stays alive for Beat 2 handoff) -->
+<g id="diag-astro-outer-ring">
+<circle cx="1120" cy="540" fill="none" id="diag-ring-outer" pathLength="1" r="510" stroke="rgba(242, 243, 245, 0.54)" stroke-width="1.5"></circle>
+<path d="M1622.08 583.93L1628.06 584.45M1616.34 627.52L1622.25 628.56M1593.61 712.38L1599.24 714.43M1576.78 753.00L1582.22 755.54M1532.85 829.08L1537.77 832.52M1506.09 863.96L1510.68 867.82M1443.96 926.09L1447.82 930.68M1409.08 952.85L1412.52 957.77M1333.00 996.78L1335.54 1002.22M1292.38 1013.61L1294.43 1019.24M1207.52 1036.34L1208.56 1042.25M1163.93 1042.08L1164.45 1048.06M1076.07 1042.08L1075.55 1048.06M1032.48 1036.34L1031.44 1042.25M947.62 1013.61L945.57 1019.24M907.00 996.78L904.46 1002.22M830.92 952.85L827.48 957.77M796.04 926.09L792.18 930.68M733.91 863.96L729.32 867.82M707.15 829.08L702.23 832.52M663.22 753.00L657.78 755.54M646.39 712.38L640.76 714.43M623.66 627.52L617.75 628.56M617.92 583.93L611.94 584.45M617.92 496.07L611.94 495.55M623.66 452.48L617.75 451.44M646.39 367.62L640.76 365.57M663.22 327.00L657.78 324.46M707.15 250.92L702.23 247.48M733.91 216.04L729.32 212.18M796.04 153.91L792.18 149.32M830.92 127.15L827.48 122.23M907.00 83.22L904.46 77.78M947.62 66.39L945.57 60.76M1032.48 43.66L1031.44 37.75M1076.07 37.92L1075.55 31.94M1163.93 37.92L1164.45 31.94M1207.52 43.66L1208.56 37.75M1292.38 66.39L1294.43 60.76M1333.00 83.22L1335.54 77.78M1409.08 127.15L1412.52 122.23M1443.96 153.91L1447.82 149.32M1506.09 216.04L1510.68 212.18M1532.85 250.92L1537.77 247.48M1576.78 327.00L1582.22 324.46M1593.61 367.62L1599.24 365.57M1616.34 452.48L1622.25 451.44M1622.08 496.07L1628.06 495.55" fill="none" stroke="rgba(242, 243, 245, 0.22)" stroke-width="0.95"></path>
+<path d="M1600.07 668.63L1612.62 672.00M1550.41 788.50L1561.67 795.00M1368.50 970.41L1375.00 981.67M1248.63 1020.07L1252.00 1032.62M991.37 1020.07L988.00 1032.62M871.50 970.41L865.00 981.67M689.59 788.50L678.33 795.00M639.93 668.63L627.38 672.00M639.93 411.37L627.38 408.00M689.59 291.50L678.33 285.00M871.50 109.59L865.00 98.33M991.37 59.93L988.00 47.38M1248.63 59.93L1252.00 47.38M1368.50 109.59L1375.00 98.33M1550.41 291.50L1561.67 285.00M1600.07 411.37L1612.62 408.00" fill="none" stroke="rgba(242, 243, 245, 0.34)" stroke-width="1.1"></path>
+<path d="M1610.00 540.00L1646.00 540.00M1466.48 886.48L1491.94 911.94M1120.00 1030.00L1120.00 1066.00M773.52 886.48L748.06 911.94M630.00 540.00L594.00 540.00M773.52 193.52L748.06 168.06M1120.00 50.00L1120.00 14.00M1466.48 193.52L1491.94 168.06" fill="none" stroke="rgba(242, 243, 245, 0.48)" stroke-width="1.3"></path>
+<!-- 4 Solid Triangular Precision Pointers Around r = 510 -->
+<g fill="rgba(242, 243, 245, 0.78)" id="diag-astro-mid">
+<polygon points="774.06,155.79 768.78,141.71 760.60,149.07"></polygon>
+<polygon points="1209.78,30.85 1217.62,18.02 1206.79,16.11"></polygon>
+<polygon points="1616.97,682.50 1628.91,691.65 1631.95,681.08"></polygon>
+<polygon points="1209.78,1049.15 1206.79,1063.89 1217.62,1061.98"></polygon>
+</g>
+</g>
+<!-- Inner Retractable Structure Group (fades in Beat 1 before outer-ring handoff) -->
+<g id="diag-astro-inner-group">
+<!-- Faint Main Engineering Axis Hairlines -->
+<g fill="none" id="diag-astro-outer" stroke="rgba(242, 243, 245, 0.14)" stroke-width="1">
+<line stroke-dasharray="4 8" x1="1120" x2="1120" y1="12" y2="1068"></line>
+<line stroke-dasharray="4 8" x1="590" x2="1650" y1="540" y2="540"></line>
+<line stroke="rgba(242, 243, 245, 0.15)" x1="971.51" x2="729.68" y1="688.49" y2="930.32"></line>
+</g>
+<!-- Middle Concentric Industrial Rings (r = 360 solid + r = 342 dashed) -->
+<circle cx="1120" cy="540" fill="none" id="diag-ring-mid" pathLength="1" r="360" stroke="rgba(242, 243, 245, 0.36)" stroke-width="1.25"></circle>
+<circle cx="1120" cy="540" fill="none" pathLength="1" r="342" stroke="rgba(242, 243, 245, 0.14)" stroke-dasharray="3 7" stroke-width="1"></circle>
+<circle cx="1120" cy="540" fill="none" pathLength="1" r="102" stroke="rgba(242, 243, 245, 0.14)" stroke-dasharray="2 6" stroke-width="1"></circle>
+<!-- 3 Radial Spokes Pointing to the 3 Giant Ubuntu Nodes -->
+<g fill="none" id="diag-spokes" stroke="rgba(242, 243, 245, 0.38)" stroke-width="1.2">
+<line pathLength="1" x1="1065.65" x2="997.84" y1="337.16" y2="84.08"></line>
+<line pathLength="1" x1="1260.52" x2="1435.83" y1="383.94" y2="189.24"></line>
+<line pathLength="1" x1="1271.06" x2="1459.53" y1="685.88" y2="867.88"></line>
+</g>
+</g>
+<!-- Inner Core: Faded Ubuntu Circle of Friends Blueprint Geometry (r ≈ 210px) -->
+<g fill="rgba(242, 243, 245, 0.018)" id="diag-astro-core" stroke="rgba(242, 243, 245, 0.22)" stroke-linejoin="round" stroke-width="1.1" transform="translate(1120 540) rotate(-15) scale(3.1) translate(-100 -100)">
+<path d="M 143.883 96.800 L 167.925 96.800 A 68.0 68.0 0 0 0 148.819 52.664 A 20.5 20.5 0 0 1 116.585 34.053 A 68.0 68.0 0 0 0 68.809 39.576 L 80.830 60.396 A 44.0 44.0 0 0 1 143.883 96.800 Z" vector-effect="non-scaling-stroke"></path>
+<path d="M 75.287 63.596 L 63.266 42.776 A 68.0 68.0 0 0 0 34.596 81.389 A 20.5 20.5 0 0 1 34.596 118.611 A 68.0 68.0 0 0 0 63.266 157.224 L 75.287 136.404 A 44.0 44.0 0 0 1 75.287 63.596 Z" vector-effect="non-scaling-stroke"></path>
+<path d="M 80.830 139.604 L 68.809 160.424 A 68.0 68.0 0 0 0 116.585 165.947 A 20.5 20.5 0 0 1 148.819 147.336 A 68.0 68.0 0 0 0 167.925 103.200 L 143.883 103.200 A 44.0 44.0 0 0 1 80.830 139.604 Z" vector-effect="non-scaling-stroke"></path>
+</g>
+<!-- Node 1 (Top -105°, Lit Solid #E95420 + Thin #F2F3F5 Locating Ring) -->
+<g id="diag-node-1">
+<circle cx="988.00" cy="47.38" fill="none" r="38" stroke="#F2F3F5" stroke-opacity="0.72" stroke-width="1"></circle>
+<circle cx="988.00" cy="47.38" fill="#E95420" r="30" stroke="#F2F3F5" stroke-opacity="0.88" stroke-width="1.2"></circle>
+</g>
+<!-- Node 2 (Upper-Right -48°, Lit Solid #E95420 + Thin #F2F3F5 Locating Ring) -->
+<g id="diag-node-2">
+<circle cx="1461.26" cy="161.00" fill="none" r="38" stroke="#F2F3F5" stroke-opacity="0.72" stroke-width="1"></circle>
+<circle cx="1461.26" cy="161.00" fill="#E95420" r="30" stroke="#F2F3F5" stroke-opacity="0.88" stroke-width="1.2"></circle>
+</g>
+<!-- Node 3 (Lower-Right +44°, Standby Dark Fill #111114 + Grey-White Stroke) -->
+<g id="diag-node-3">
+<circle cx="1486.86" cy="894.28" fill="none" r="38" stroke="#F2F3F5" stroke-dasharray="4 4" stroke-opacity="0.22" stroke-width="1"></circle>
+<circle cx="1486.86" cy="894.28" fill="#111114" r="30" stroke="rgba(242, 243, 245, 0.56)" stroke-width="1.8"></circle>
+<circle cx="1486.86" cy="894.28" fill="rgba(242, 243, 245, 0.40)" r="3.2"></circle>
+</g>
+</svg>
+</section><div aria-hidden="true" class="slash-echo slash-echo-1"></div><div aria-hidden="true" class="slash-echo slash-echo-2"></div><section aria-label="Permission Matrices Reading" class="diagonal-slash-band" data-layer="diagonal-slash-band" data-layer-name="Diagonal Slash Band" id="diagonal-slash-band">
+<div aria-hidden="true" class="vfx-sheen-bar vfx-sheen-slash" id="vfx-sheen-slash"></div>
+<div aria-hidden="true" class="slash-rail slash-rail-top"></div>
+<div aria-hidden="true" class="slash-rail slash-rail-bottom"></div>
+<div class="slash-title-stack">
+<h1 class="slash-title-en">PERMISSION MATRICES</h1>
+<div class="slash-title-subrow">
+<span class="slash-title-word">READING</span>
+<span aria-hidden="true" class="slash-cn-sep"></span>
+<span class="slash-title-cn">权限矩阵读取中</span>
+</div>
+</div>
+<!-- Signature Right-Triangle Geometric Notch + Minimal Engineering Tag -->
+<div aria-hidden="true" class="slash-notch-cut"></div>
+<div aria-hidden="true" class="slash-notch-tag">ACL // STREAM</div>
+</section><section aria-hidden="true" class="coaxial-astrolabe-stage" data-layer="coaxial-astrolabe-stage" data-layer-name="Coaxial Astrolabe Stage" id="coaxial-astrolabe-stage">
+<svg class="coaxial-astrolabe-svg" preserveaspectratio="xMidYMid meet" viewbox="0 0 1920 1080">
+<defs>
+<mask height="1600" id="astro-node-mask" maskunits="userSpaceOnUse" width="2440" x="-260" y="-260">
+<rect fill="#FFFFFF" height="1600" width="2440" x="-260" y="-260"></rect>
+<circle cx="960.00" cy="160.00" fill="#000000" r="35"></circle>
+<circle cx="1289.09" cy="730.00" fill="#000000" r="35"></circle>
+<circle cx="630.91" cy="730.00" fill="#000000" r="35"></circle>
+</mask>
+<radialGradient cx="50%" cy="50%" id="ubuntu-node-halo" r="50%">
+<stop offset="0%" stop-color="#E95420" stop-opacity="0.34"></stop>
+<stop offset="56%" stop-color="#E95420" stop-opacity="0.14"></stop>
+<stop offset="100%" stop-color="#E95420" stop-opacity="0"></stop>
+</radialGradient>
+</defs>
+<!-- Stationary Mask Wrapper: keeps node cutouts fixed at (960,160), (1289.09,730), (630.91,730) during rotation -->
+<g id="coax-outer-masked" mask="url(#astro-node-mask)">
+<!-- Tier 1: Outer Lock Ring (r = 380) + 36 Outer Ticks + 4 Cardinal Markers + Crosshairs -->
+<g id="coax-astro-outer">
+<g fill="none" stroke="#8E949E" stroke-opacity="0.30" stroke-width="1.1">
+<line stroke-dasharray="5 9" x1="960" x2="960" y1="84" y2="996"></line>
+<line stroke-dasharray="5 9" x1="440" x2="1480" y1="540" y2="540"></line>
+</g>
+<circle cx="960" cy="540" fill="none" id="coax-ring-outer" pathLength="1" r="380" stroke="#B4BAC4" stroke-opacity="0.86" stroke-width="2.1"></circle>
+<circle cx="960" cy="540" fill="none" id="coax-ring-breach" r="412" stroke="#F08A5D" stroke-dasharray="140 70 36 70" stroke-opacity="0.48" stroke-width="1.2"></circle>
+<!-- 36 Outer Precision Ticks (every 10°: 24 minor, 8 medium 30°, 4 major 90°) -->
+<path d="M1332.26 605.64L1340.14 607.03M1315.20 669.28L1322.72 672.02M1249.56 782.97L1255.69 788.12M1202.97 829.56L1208.12 835.69M1089.28 895.20L1092.02 902.72M1025.64 912.26L1027.03 920.14M894.36 912.26L892.97 920.14M830.72 895.20L827.98 902.72M717.03 829.56L711.88 835.69M670.44 782.97L664.31 788.12M604.80 669.28L597.28 672.02M587.74 605.64L579.86 607.03M587.74 474.36L579.86 472.97M604.80 410.72L597.28 407.98M670.44 297.03L664.31 291.88M717.03 250.44L711.88 244.31M830.72 184.80L827.98 177.28M894.36 167.74L892.97 159.86M1025.64 167.74L1027.03 159.86M1089.28 184.80L1092.02 177.28M1202.97 250.44L1208.12 244.31M1249.56 297.03L1255.69 291.88M1315.20 410.72L1322.72 407.98M1332.26 474.36L1340.14 472.97" fill="none" stroke="#9AA0AA" stroke-opacity="0.44" stroke-width="1.05"></path>
+<path d="M1284.76 727.50L1299.48 736.00M1147.50 864.76L1156.00 879.48M772.50 864.76L764.00 879.48M635.24 727.50L620.52 736.00M635.24 352.50L620.52 344.00M772.50 215.24L764.00 200.52M1147.50 215.24L1156.00 200.52M1284.76 352.50L1299.48 344.00" fill="none" stroke="#A6ACB6" stroke-opacity="0.62" stroke-width="1.35"></path>
+<path d="M1331.00 540.00L1358.00 540.00M960.00 911.00L960.00 938.00M589.00 540.00L562.00 540.00M960.00 169.00L960.00 142.00" fill="none" stroke="#B4BAC4" stroke-opacity="0.80" stroke-width="1.75"></path>
+<!-- 4 Solid Silver-Gray Cardinal Triangular Markers Outside r=380 (0°, 90°, 180°, 270°) -->
+<g fill="#B4BAC4" fill-opacity="0.88">
+<polygon points="960.00,134.00 953.50,123.00 966.50,123.00"></polygon>
+<polygon points="960.00,946.00 953.50,957.00 966.50,957.00"></polygon>
+<polygon points="1366.00,540.00 1377.00,533.50 1377.00,546.50"></polygon>
+<polygon points="554.00,540.00 543.00,533.50 543.00,546.50"></polygon>
+</g>
+</g>
+</g>
+<!-- Tier 2: Mid Structural Frame (Zero Collisions — NO mask) -->
+<g id="coax-astro-hex">
+<!-- Regular Hexagon Polygon (vertex radius r=300, apothem=259.81; 80px gap to r=380, 44.8px gap to r=215) -->
+<polygon fill="none" id="coax-hex-poly" pathLength="1" points="960,240 1219.81,390 1219.81,690 960,840 700.19,690 700.19,390" stroke="rgba(239, 234, 223, 0.34)" stroke-width="1.1"></polygon>
+<!-- Quiet Precision Inner Dashed Ring (r = 215) -->
+<circle cx="960" cy="540" fill="none" id="coax-ring-inner-dash" pathLength="1" r="215" stroke="rgba(239, 234, 223, 0.28)" stroke-dasharray="4 6" stroke-width="1"></circle>
+<!-- Shortened 8 Radial Spokes (strictly r = 150..215, zero collision with hex) -->
+<g fill="none" id="coax-astro-inner" stroke="rgba(239, 234, 223, 0.16)" stroke-width="1">
+<line x1="1110.00" x2="1175.00" y1="540.00" y2="540.00"></line>
+<line x1="1066.07" x2="1112.03" y1="646.07" y2="692.03"></line>
+<line x1="960.00" x2="960.00" y1="690.00" y2="755.00"></line>
+<line x1="853.93" x2="807.97" y1="646.07" y2="692.03"></line>
+<line x1="810.00" x2="745.00" y1="540.00" y2="540.00"></line>
+<line x1="853.93" x2="807.97" y1="433.93" y2="387.97"></line>
+<line x1="960.00" x2="960.00" y1="390.00" y2="325.00"></line>
+<line x1="1066.07" x2="1112.03" y1="433.93" y2="387.97"></line>
+</g>
+</g>
+<!-- Tier 3: Inner Core (NO mask) -->
+<g id="coax-astro-core">
+<circle cx="960" cy="540" fill="none" id="coax-ring-core" pathLength="1" r="150" stroke="rgba(239, 234, 223, 0.22)" stroke-width="1.2"></circle>
+<!-- Inner Centered Ubuntu Circle of Friends Blueprint Geometry (r ≈ 119.7, upright 0°) -->
+<g fill="none" id="coax-emblem-core" stroke="#A4AAB4" stroke-linejoin="round" stroke-opacity="0.68" stroke-width="1.6" transform="translate(960 540) scale(1.76) translate(-100 -100)">
+<path d="M 143.883 96.800 L 167.925 96.800 A 68.0 68.0 0 0 0 148.819 52.664 A 20.5 20.5 0 0 1 116.585 34.053 A 68.0 68.0 0 0 0 68.809 39.576 L 80.830 60.396 A 44.0 44.0 0 0 1 143.883 96.800 Z" vector-effect="non-scaling-stroke"></path>
+<path d="M 75.287 63.596 L 63.266 42.776 A 68.0 68.0 0 0 0 34.596 81.389 A 20.5 20.5 0 0 1 34.596 118.611 A 68.0 68.0 0 0 0 63.266 157.224 L 75.287 136.404 A 44.0 44.0 0 0 1 75.287 63.596 Z" vector-effect="non-scaling-stroke"></path>
+<path d="M 80.830 139.604 L 68.809 160.424 A 68.0 68.0 0 0 0 116.585 165.947 A 20.5 20.5 0 0 1 148.819 147.336 A 68.0 68.0 0 0 0 167.925 103.200 L 143.883 103.200 A 44.0 44.0 0 0 1 80.830 139.604 Z" vector-effect="non-scaling-stroke"></path>
+</g>
+<circle cx="960" cy="540" fill="none" pathLength="1" r="56" stroke="#969CA6" stroke-dasharray="2 5" stroke-opacity="0.44" stroke-width="1.2"></circle>
+</g>
+<!-- 3/3 Giant Lit Ubuntu Nodes on r=380 (-90°, +30°, +150°) -->
+<g id="coax-nodes-group">
+<!-- Node 1 (-90° Top) -->
+<g id="coax-node-1">
+<circle cx="960.00" cy="160.00" fill="url(#ubuntu-node-halo)" r="46"></circle>
+<circle cx="960.00" cy="160.00" fill="none" r="33" stroke="#B4BAC4" stroke-opacity="0.86" stroke-width="1.6"></circle>
+<circle cx="960.00" cy="160.00" fill="#E95420" r="24" stroke="#B4BAC4" stroke-opacity="0.90" stroke-width="1.6"></circle>
+</g>
+<!-- Node 2 (+30° Lower-Right) -->
+<g id="coax-node-2">
+<circle cx="1289.09" cy="730.00" fill="url(#ubuntu-node-halo)" r="46"></circle>
+<circle cx="1289.09" cy="730.00" fill="none" r="33" stroke="#B4BAC4" stroke-opacity="0.86" stroke-width="1.6"></circle>
+<circle cx="1289.09" cy="730.00" fill="#E95420" r="24" stroke="#B4BAC4" stroke-opacity="0.90" stroke-width="1.6"></circle>
+</g>
+<!-- Node 3 (+150° Lower-Left) -->
+<g id="coax-node-3">
+<circle cx="630.91" cy="730.00" fill="url(#ubuntu-node-halo)" r="46"></circle>
+<circle cx="630.91" cy="730.00" fill="none" r="33" stroke="#B4BAC4" stroke-opacity="0.86" stroke-width="1.6"></circle>
+<circle cx="630.91" cy="730.00" fill="#E95420" r="24" stroke="#B4BAC4" stroke-opacity="0.90" stroke-width="1.6"></circle>
+</g>
+</g>
+</svg>
+</section><section aria-label="Authorization Complete" class="coaxial-lock-banner" data-layer="coaxial-lock-banner" data-layer-name="Coaxial Lock Banner" id="coaxial-lock-banner">
+<div aria-hidden="true" class="vfx-sheen-clip"><div class="vfx-sheen-bar vfx-sheen-lock" id="vfx-sheen-lock"></div><div class="vfx-edge-glint vfx-edge-glint-top" id="vfx-sheen-lock-top"></div><div class="vfx-edge-glint vfx-edge-glint-bottom" id="vfx-sheen-lock-bottom"></div></div>
+<!-- Precision Extended Hairline Rails Above & Below Bar -->
+<div aria-hidden="true" class="lock-banner-rail lock-banner-rail-top">
+<span class="lock-rail-tick lock-rail-tick-l"></span>
+<span class="lock-rail-tick lock-rail-tick-r"></span>
+</div>
+<div aria-hidden="true" class="lock-banner-rail lock-banner-rail-bottom">
+<span class="lock-rail-tick lock-rail-tick-l"></span>
+<span class="lock-rail-tick lock-rail-tick-r"></span>
+</div>
+<!-- Left & Right Inward Dual Lock Chevrons (x ≈ 490 & x ≈ 1430) -->
+<svg aria-hidden="true" class="lock-chevron lock-chevron-left" viewbox="0 0 36 18">
+<polygon fill="#E95420" points="2,2 14,9 2,16"></polygon>
+<polygon fill="#F2F3F5" points="18,2 30,9 18,16"></polygon>
+</svg>
+<svg aria-hidden="true" class="lock-chevron lock-chevron-right" viewbox="0 0 36 18">
+<polygon fill="#F2F3F5" points="18,2 6,9 18,16"></polygon>
+<polygon fill="#E95420" points="34,2 22,9 34,16"></polygon>
+</svg>
+<!-- Inverted Light Surface Interior -->
+<span aria-hidden="true" class="lock-bar-accent lock-bar-accent-l"></span>
+<h1 class="lock-banner-title">AUTHORIZATION COMPLETE</h1>
+<span aria-hidden="true" class="lock-bar-accent lock-bar-accent-r"></span>
+<!-- Clean Minimal Dark-Backed Chinese Confirmation Strip Beneath Bar -->
+<div class="lock-banner-cn-strip">
+<span class="lock-banner-cn-text">权限已确认</span>
+</div>
+</section><div aria-hidden="true" class="cinema-letterbox cinema-letterbox-top" data-layer="letterbox-top" data-layer-name="Top Cinema Letterbox" id="letterbox-top"></div><div aria-hidden="true" class="cinema-letterbox cinema-letterbox-bottom" data-layer="letterbox-bottom" data-layer-name="Bottom Cinema Letterbox" id="letterbox-bottom"></div><div aria-hidden="true" class="bottom-left-square" data-layer="bottom-left-square" data-layer-name="Bottom-Left White Square" id="bottom-left-square"></div><section aria-label="Welcome" class="welcome-axial-stage" data-layer="welcome-axial-stage" data-layer-name="Welcome Axial Stage" id="welcome-axial-stage">
+<div aria-hidden="true" class="vfx-sheen-clip vfx-sheen-welcome-clip"><div class="vfx-sheen-bar vfx-sheen-welcome" id="vfx-sheen-welcome"></div></div>
+<div class="welcome-wordmark-wrap">
+<h1 aria-label="WELCOME" class="welcome-wordmark"><span aria-hidden="true" class="welcome-char-mask"><span class="welcome-char">W</span></span><span aria-hidden="true" class="welcome-char-mask"><span class="welcome-char">E</span></span><span aria-hidden="true" class="welcome-char-mask"><span class="welcome-char">L</span></span><span aria-hidden="true" class="welcome-char-mask"><span class="welcome-char">C</span></span><span aria-hidden="true" class="welcome-char-mask"><span class="welcome-char">O</span></span><span aria-hidden="true" class="welcome-char-mask"><span class="welcome-char">M</span></span><span aria-hidden="true" class="welcome-char-mask"><span class="welcome-char">E</span></span></h1>
+<span aria-hidden="true" class="welcome-status-node">
+<span class="welcome-status-halo"></span>
+<span class="welcome-status-dot"></span>
+</span>
+</div>
+<div aria-hidden="true" class="welcome-axis-line">
+<span class="welcome-axis-tick welcome-axis-tick-l"></span>
+<span class="welcome-axis-tick welcome-axis-tick-r"></span>
+</div>
+<div class="welcome-meta-row">
+<div class="welcome-meta-left">
+<span class="welcome-cn">欢迎回来</span>
+<span aria-hidden="true" class="meta-sep">·</span>
+<span class="welcome-ready-cn">终端环境已就绪</span>
+</div>
+<div class="welcome-meta-right" data-bind="welcomeMetaRight">UBUNTU 26.04 LTS // WAYLAND</div>
+</div>
+</section><section aria-label="Operator Identity" class="welcome-operator-corner" data-layer="welcome-operator-corner" data-layer-name="Welcome Operator Corner" id="welcome-operator-corner">
+<span aria-hidden="true" class="operator-accent-bar"></span>
+<div class="operator-corner-stack">
+<span class="operator-micro-label" data-bind="operatorUid">OPERATOR // UID 1000</span>
+<span class="operator-name-display" data-bind="userName">User</span>
+</div>
+</section><svg aria-hidden="true" class="v3-motion-conduit" id="v3-motion-conduit" viewbox="0 0 1920 1080">
+<!-- T1 -> T2 Conduit -->
+<path class="conduit-path" d="M 1144.65 177.10 A 646.65 612.90 0 0 1 498.00 790.00" fill="none" id="conduit-t12-arc-glow" pathLength="1" stroke="rgba(233, 84, 32, 0.58)" stroke-linecap="round" stroke-width="5"></path>
+<path class="conduit-path" d="M 1144.65 177.10 A 646.65 612.90 0 0 1 498.00 790.00" fill="none" id="conduit-t12-arc-core" pathLength="1" stroke="rgba(255, 246, 240, 0.92)" stroke-linecap="round" stroke-width="1.6"></path>
+<circle class="conduit-ring" cx="498" cy="790" fill="none" id="conduit-t12-ripple" r="104" stroke="#E95420" stroke-width="2"></circle>
+<path class="conduit-path" d="M 993.4 416.4 L 362 416.4 L 362 620" fill="none" id="conduit-t12-bar-guide" pathLength="1" stroke="#E95420" stroke-linecap="square" stroke-width="2.2"></path>
+<!-- T2 -> T3 Conduit -->
+<path class="conduit-path" d="M 498 790 Q 790 610 1120 540" fill="none" id="conduit-t23-core-arc" pathLength="1" stroke="#E95420" stroke-linecap="round" stroke-width="2.2"></path>
+<path class="conduit-path" d="M 1120 540 L 988.00 47.38" fill="none" id="conduit-t23-spoke-1" pathLength="1" stroke="#E95420" stroke-linecap="round" stroke-width="1.8"></path>
+<path class="conduit-path" d="M 1120 540 L 1461.26 161.00" fill="none" id="conduit-t23-spoke-2" pathLength="1" stroke="rgba(255, 238, 224, 0.86)" stroke-linecap="round" stroke-width="1.8"></path>
+<path class="conduit-path" d="M 1120 540 L 1486.86 894.28" fill="none" id="conduit-t23-spoke-3" pathLength="1" stroke="rgba(242, 243, 245, 0.72)" stroke-linecap="round" stroke-width="1.8"></path>
+<path class="conduit-path" d="M 498 790 Q 700 410 988 47.38" fill="none" id="conduit-t23-surge-1" pathLength="1" stroke="#E95420" stroke-linecap="round" stroke-width="2.2"></path>
+<path class="conduit-path" d="M 498 790 Q 980 420 1461.26 161" fill="none" id="conduit-t23-surge-2" pathLength="1" stroke="rgba(255, 238, 224, 0.88)" stroke-linecap="round" stroke-width="1.8"></path>
+<path class="conduit-path" d="M 498 790 Q 1020 880 1486.86 894.28" fill="none" id="conduit-t23-surge-3" pathLength="1" stroke="rgba(242, 243, 245, 0.72)" stroke-linecap="round" stroke-width="1.6"></path>
+<path class="conduit-path" d="M 988 47.38 A 510 510 0 0 1 1486.86 894.28" fill="none" id="conduit-s3-charge-arc-1" pathLength="1" stroke="#E95420" stroke-linecap="round" stroke-width="3.2"></path>
+<path class="conduit-path" d="M 1461.26 161 A 510 510 0 0 1 1486.86 894.28" fill="none" id="conduit-s3-charge-arc-2" pathLength="1" stroke="#FFF2E8" stroke-linecap="round" stroke-width="2"></path>
+<circle class="conduit-ring" cx="1486.86" cy="894.28" fill="none" id="conduit-s3-node3-ring" r="32" stroke="#E95420" stroke-width="2.4"></circle>
+<!-- T3 -> T4 Conduit -->
+<path class="conduit-path" d="M 988 47.38 Q 974 96 960 160" fill="none" id="conduit-t34-node-arc-1" pathLength="1" stroke="#E95420" stroke-linecap="round" stroke-width="2.4"></path>
+<path class="conduit-path" d="M 1461.26 161 Q 1495 470 1289.09 730" fill="none" id="conduit-t34-node-arc-2" pathLength="1" stroke="#E95420" stroke-linecap="round" stroke-width="2.4"></path>
+<path class="conduit-path" d="M 1486.86 894.28 Q 1040 1015 630.91 730" fill="none" id="conduit-t34-node-arc-3" pathLength="1" stroke="#E95420" stroke-linecap="round" stroke-width="2.4"></path>
+<!-- T4 -> T5 Conduit (exact measured .welcome-status-node center: 1551.44, 420) -->
+<path class="conduit-path" d="M 960 160 C 1180 120, 1440 210, 1551.44 420" fill="none" id="conduit-t45-converge-1" pathLength="1" stroke="#E95420" stroke-linecap="round" stroke-width="2.2"></path>
+<path class="conduit-path" d="M 1289.09 730 C 1465 720, 1575 595, 1551.44 420" fill="none" id="conduit-t45-converge-2" pathLength="1" stroke="#FFF2E8" stroke-linecap="round" stroke-width="1.9"></path>
+<path class="conduit-path" d="M 630.91 730 C 980 860, 1420 710, 1551.44 420" fill="none" id="conduit-t45-converge-3" pathLength="1" stroke="rgba(233, 84, 32, 0.82)" stroke-linecap="round" stroke-width="1.8"></path>
+<circle class="conduit-ring" cx="1551.44" cy="420" fill="none" id="conduit-t45-node-halo" r="14" stroke="#E95420" stroke-width="2"></circle>
+</svg><div aria-hidden="true" class="vfx-chromatic-pulse" id="vfx-chromatic-pulse"></div><div aria-hidden="true" class="v3-polarity-flash" id="v3-polarity-flash"></div><div aria-hidden="true" class="v3-slanted-wipe" id="v3-slanted-wipe"></div></div>
+</div>
+<div aria-hidden="true" id="preview-desktop-reveal"></div>
+<div aria-hidden="true" id="v3-exit-overlay">
+<div class="shutter-blade shutter-blade-top"></div>
+<div class="shutter-blade shutter-blade-bottom"></div>
+<div class="shutter-seam-laser"></div>
+<canvas id="v3-mosaic-canvas"></canvas>
+<div class="v3-fade-veil"></div>
+</div>
+<script src="./src/v3/js/main.js?v=3.3.2" type="module"></script></body>
+</html>

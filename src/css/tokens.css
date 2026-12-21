@@ -1,0 +1,195 @@
+/* ==========================================================================
+   UBUNTU // TERMINAL OS — Design Tokens (Dark & Light Themes)
+   Pure industrial blueprint & 3D telemetry palette (100% offline fonts)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../assets/fonts/space-grotesk-latin-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../../assets/fonts/space-grotesk-latin-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../assets/fonts/space-grotesk-latin-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../assets/fonts/jetbrains-mono-latin-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../../assets/fonts/jetbrains-mono-latin-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../../assets/fonts/jetbrains-mono-latin-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Han Serif CN';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('../../assets/fonts/source-han-serif-cn-light.subset.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../assets/fonts/noto-sans-sc-regular.subset.woff2') format('woff2');
+}
+
+:root {
+  /* Accent (dynamically updated by config.js) */
+  --accent-primary: #E95420;
+  --accent-rgb: 233, 84, 32;
+  --accent-glow: rgba(233, 84, 32, 0.38);
+  --accent-glow-strong: rgba(233, 84, 32, 0.62);
+
+  /* Semantic Status */
+  --error-primary: #EF4444;
+  --error-glow: rgba(239, 68, 68, 0.45);
+  --success-primary: #22C55E;
+
+  /* Easing Dictionary (Measured Frame-Stack Curves) */
+  --ease-blueprint: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-exit: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-arc-sweep: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-shake: cubic-bezier(0.36, 0.07, 0.19, 0.97);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans CN', system-ui, sans-serif;
+  --font-cn: 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans CN', sans-serif;
+  --font-cn-serif: 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', serif;
+  --font-operator: 'Space Grotesk', 'Noto Sans CJK SC', 'Source Han Sans CN', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale */
+  --fs-brand: clamp(18px, 2.2vw, 30px);
+  --fs-heading: clamp(24px, 3.0vw, 46px);
+  --fs-heading-secondary: clamp(10px, 0.9vw, 13px);
+  --fs-welcome: clamp(22px, 2.7vw, 38px);
+  --fs-subtitle: clamp(10px, 0.92vw, 13px);
+  --fs-mono-status: clamp(8px, 0.65vw, 11px);
+  --fs-meta: clamp(9px, 0.78vw, 11px);
+  --fs-counter: clamp(24px, 3.6vh, 38px);
+
+  /* Phase 1.5: Stage Title & Astrolabe Scale */
+  --astro-size: clamp(360px, 46vh, 520px);
+  --fs-stage-title-en: clamp(24px, 2.55vw, 44px);
+  --fs-stage-title-cn: clamp(11px, 1.0vw, 14px);
+  --fs-mono-tech: clamp(7px, 0.6vw, 9px);
+
+  /* Default Dark Theme Tokens */
+  --bg-canvas: #232326;
+  --bg-radial: radial-gradient(circle at 50% 44%, #38383C 0%, #232326 62%, #17171A 100%);
+  --bg-hud: #141316;
+  --bg-surface: rgba(34, 34, 38, 0.88);
+  --bg-surface-hud: rgba(25, 24, 27, 0.92);
+  --bg-input: rgba(18, 18, 22, 0.86);
+
+  --wireframe-stroke: rgba(255, 255, 255, 0.18);
+  --wireframe-subtle: rgba(255, 255, 255, 0.10);
+  --hud-line: rgba(255, 255, 255, 0.16);
+
+  --text-primary: #F2F3F5;
+  --text-secondary: #B0AFB2;
+  --text-muted: #6C6B70;
+  --text-watermark: #FFFFFF;
+  --watermark-opacity: 0.025;
+
+  --badge-invert-bg: #F1EFEA;
+  --badge-invert-fg: #141316;
+
+  --logo-wireframe: #FFFFFF;
+  --logo-tint-rgb: 255, 255, 255;
+  --arc-primary: #ECECEC;
+  --arc-secondary: rgba(255, 255, 255, 0.56);
+
+  --wave-bg: #141316;
+  --wave-top: #27282D;
+  --wave-top-hi: #4F5055;
+  --wave-left: #1E1F22;
+  --wave-right: #18181C;
+  --wave-edge: rgba(255, 255, 255, 0.055);
+
+  --dissolve-block: #141316;
+  --dissolve-glyph: #8A8A8E;
+
+  --input-border: rgba(255, 255, 255, 0.20);
+  --avatar-frame-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(16, 17, 20, 0.45) 100%);
+  --welcome-scrim: radial-gradient(ellipse at 54% 49%, rgba(20, 19, 22, 0.78) 0%, rgba(20, 19, 22, 0.34) 58%, transparent 100%);
+  --vignette-color: rgba(12, 12, 15, 0.65);
+}
+
+[data-theme="light"] {
+  --bg-canvas: #F4F2EE;
+  --bg-radial: linear-gradient(155deg, #F8F7F4 0%, #F1EFEA 60%, #E8E5DF 100%);
+  --bg-hud: #EDEBE7;
+  --bg-surface: rgba(255, 255, 255, 0.90);
+  --bg-surface-hud: rgba(245, 243, 239, 0.94);
+  --bg-input: rgba(255, 255, 255, 0.94);
+
+  --wireframe-stroke: rgba(20, 19, 22, 0.16);
+  --wireframe-subtle: rgba(20, 19, 22, 0.09);
+  --hud-line: rgba(20, 19, 22, 0.14);
+
+  --text-primary: #141316;
+  --text-secondary: #5E5C59;
+  --text-muted: #7C7973;
+  --text-watermark: #141316;
+  --watermark-opacity: 0.028;
+
+  --badge-invert-bg: #18181B;
+  --badge-invert-fg: #FAFAF7;
+
+  --logo-wireframe: #18181B;
+  --logo-tint-rgb: 20, 19, 22;
+  --arc-primary: #18181B;
+  --arc-secondary: rgba(24, 24, 27, 0.45);
+
+  --wave-bg: #EDEBE7;
+  --wave-top: #F6F4F0;
+  --wave-top-hi: #FFFFFF;
+  --wave-left: #DFDDD8;
+  --wave-right: #CECCC6;
+  --wave-edge: rgba(20, 19, 22, 0.075);
+
+  --dissolve-block: #EFEDEA;
+  --dissolve-glyph: #7A7874;
+
+  --input-border: rgba(20, 19, 22, 0.28);
+  --avatar-frame-bg: linear-gradient(180deg, rgba(20, 19, 22, 0.02) 0%, rgba(20, 19, 22, 0.07) 100%);
+  --welcome-scrim: radial-gradient(ellipse at 54% 49%, rgba(237, 235, 231, 0.88) 0%, rgba(237, 235, 231, 0.44) 58%, transparent 100%);
+  --vignette-color: rgba(230, 227, 221, 0.50);
+}

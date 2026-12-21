@@ -1,0 +1,116 @@
+{
+  "voice_engine": "edge-tts",
+  "voice": "en-US-AriaNeural",
+  "voice_model": "en-US-AriaNeural",
+  "voice_params": {
+    "rate": "+10%",
+    "pitch": "-2Hz"
+  },
+  "normalization": "loudnorm=I=-16:TP=-1.5:LRA=7 (2-pass linear)",
+  "format": "Ogg Vorbis 48kHz mono",
+  "sequence_gap_ms": 150,
+  "sequence_durations_ms": {
+    "full": 8373,
+    "fast": 3287
+  },
+  "tracks": [
+    {
+      "id": "01_access_required",
+      "file": "assets/voice/01_access_required.ogg",
+      "text": "Access permission required.",
+      "duration_ms": 1493,
+      "duration_s": 1.493,
+      "sample_rate": 48000,
+      "channels": 1,
+      "codec": "vorbis",
+      "mean_volume": "-20.4 dB",
+      "max_volume": "-1.6 dB",
+      "integrated_lufs": -20.3,
+      "true_peak_dbtp": -1.6
+    },
+    {
+      "id": "02_id_confirmed",
+      "file": "assets/voice/02_id_confirmed.ogg",
+      "text": "Operator identity confirmed.",
+      "duration_ms": 1696,
+      "duration_s": 1.696,
+      "sample_rate": 48000,
+      "channels": 1,
+      "codec": "vorbis",
+      "mean_volume": "-18.2 dB",
+      "max_volume": "-1.8 dB",
+      "integrated_lufs": -18.4,
+      "true_peak_dbtp": -1.7
+    },
+    {
+      "id": "03_request_received",
+      "file": "assets/voice/03_request_received.ogg",
+      "text": "Session request received.",
+      "duration_ms": 1423,
+      "duration_s": 1.423,
+      "sample_rate": 48000,
+      "channels": 1,
+      "codec": "vorbis",
+      "mean_volume": "-17.5 dB",
+      "max_volume": "-1.7 dB",
+      "integrated_lufs": -17.1,
+      "true_peak_dbtp": -1.7
+    },
+    {
+      "id": "04_start_processing",
+      "file": "assets/voice/04_start_processing.ogg",
+      "text": "Loading security modules.",
+      "duration_ms": 1578,
+      "duration_s": 1.578,
+      "sample_rate": 48000,
+      "channels": 1,
+      "codec": "vorbis",
+      "mean_volume": "-16.4 dB",
+      "max_volume": "-1.5 dB",
+      "integrated_lufs": -16.2,
+      "true_peak_dbtp": -1.5
+    },
+    {
+      "id": "05_permission_authorized",
+      "file": "assets/voice/05_permission_authorized.ogg",
+      "text": "System permission authorized.",
+      "duration_ms": 1635,
+      "duration_s": 1.635,
+      "sample_rate": 48000,
+      "channels": 1,
+      "codec": "vorbis",
+      "mean_volume": "-17.4 dB",
+      "max_volume": "-1.8 dB",
+      "integrated_lufs": -16.8,
+      "true_peak_dbtp": -1.8
+    },
+    {
+      "id": "06_welcome",
+      "file": "assets/voice/06_welcome.ogg",
+      "text": "Welcome back, operator.",
+      "duration_ms": 1441,
+      "duration_s": 1.441,
+      "sample_rate": 48000,
+      "channels": 1,
+      "codec": "vorbis",
+      "mean_volume": "-16.4 dB",
+      "max_volume": "-2.3 dB",
+      "integrated_lufs": -16.0,
+      "true_peak_dbtp": -2.3
+    },
+    {
+      "id": "err_access_denied",
+      "file": "assets/voice/err_access_denied.ogg",
+      "text": "Verification failed. Access denied.",
+      "duration_ms": 3123,
+      "duration_s": 3.123,
+      "sample_rate": 48000,
+      "channels": 1,
+      "codec": "vorbis",
+      "mean_volume": "-17.5 dB",
+      "max_volume": "-1.4 dB",
+      "integrated_lufs": -16.2,
+      "true_peak_dbtp": -1.4
+    }
+  ]
+}

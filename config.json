@@ -1,0 +1,79 @@
+{
+  "introEnabled": true,
+  "allowSkip": false,
+  "theme": "dark",
+  "avatarPath": "",
+  "session": "ubuntu",
+  "sessionTimeoutMs": 8000,
+  "fast": false,
+  "accentColor": "#E95420",
+  "operator": {
+    "name": "USER",
+    "id": "OP-01",
+    "role": "ROOT // OPERATOR",
+    "host": "ubuntu-pc",
+    "loginName": "user",
+    "uid": 1000,
+    "home": "/home/user",
+    "shell": "bash 5.2",
+    "group": "sudo",
+    "lastLogin": "--.-- --:--"
+  },
+  "avatar": {
+    "src": "",
+    "filterPreset": "duotone-cyan"
+  },
+  "standbyBackground": "",
+  "audio": {
+    "voiceEnabled": true,
+    "sfxEnabled": true,
+    "voiceVolume": 0.9,
+    "sfxVolume": 0.45
+  },
+  "pacing": "full",
+  "exitEffect": "mosaic",
+  "systemBadges": [
+    "KRN 7.0",
+    "DRM/KMS",
+    "WAYLAND",
+    "PAM",
+    "SYSTEMD"
+  ],
+  "system": {
+    "osName": "Ubuntu",
+    "osVersion": "26.04 LTS",
+    "osCodename": "Resolute Raccoon",
+    "host": "ubuntu-pc",
+    "kernel": "Linux 7.0.0",
+    "kernelFull": "7.0.0-generic",
+    "arch": "x86_64",
+    "initSystem": "systemd 259",
+    "pkgManager": "apt · dpkg · snap · flatpak",
+    "desktopEnv": "GNOME 50",
+    "displayServer": "Wayland",
+    "resolution": "1920 × 1080",
+    "drmMode": "drm / kms",
+    "filesystem": "ext4",
+    "networkShort": "offline",
+    "networkSummary": "Offline",
+    "securityTag": "AppArmor // LSM",
+    "uefiStatus": "UEFI Boot",
+    "tpmStatus": "TPM 2.0 · PCR sealed",
+    "audioStack": "PipeWire · ALSA",
+    "uptimeSeconds": 0,
+    "cpu": "Generic CPU",
+    "gpu": "Generic GPU",
+    "ram": "16 GB",
+    "battery": {
+      "present": false,
+      "device": "AC",
+      "badge": "AC online",
+      "percent": 100,
+      "status": "AC",
+      "remaining": "AC direct",
+      "powerDetail": "Desktop PSU",
+      "profile": "balanced",
+      "temp": "--.-°C"
+    }
+  }
+}

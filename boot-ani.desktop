@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=boot-ani 设置 / Settings
+Comment=Ubuntu boot-ani 开机动画与登录器设置
+Exec=/usr/local/bin/boot-ani
+Icon=/opt/boot-ani/assets/ubuntu-logo.svg
+Terminal=true
+Categories=Settings;System;
+StartupNotify=true

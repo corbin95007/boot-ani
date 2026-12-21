@@ -1,0 +1,18 @@
+# Personal avatar images (keep locally, do not upload)
+assets/custom-avatar.*
+assets/avatar-v3.png
+assets/avatar-2.webp
+
+# Dependencies
+node_modules/
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS, temp, and editor files
+.DS_Store
+*.swp
+*.swo
+*~
